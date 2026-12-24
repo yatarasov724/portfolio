@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Участки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="theme.css">
+<style>
+  body { width: min(420px, 100%); margin: 0 auto; font-size: 13px; }
+  .topbar { padding: 9px 14px; }
+  main { padding: 12px 14px 14px; }
+  .card { margin-top: 10px; padding: 12px 14px; }
+  #lines li { color: var(--muted); }
+  #lines { margin-top: 8px; }
+  .scoreline { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 6px; }
+  .scoreline strong { font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #known { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  #title { margin-top: 10px; font-weight: 700; }
+  #facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  #facts span { padding: 2px 8px; border-radius: 6px; background: var(--raised); border: 1px solid var(--line);
+                font-variant-numeric: tabular-nums; }
+  #history { margin-top: 8px; color: var(--accent); font-weight: 600; font-size: 12px; }
+  #reasons li { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: var(--bad-soft);
+                color: var(--bad); }
+  #add { margin-top: 10px; }
+  #note { margin-top: 6px; text-align: center; color: var(--muted); font-size: 12px; }
+  #pros li, #cons li, #missing li, #flags li, #checks li { position: relative; padding: 3px 0 3px 18px; }
+  #pros li::before, #cons li::before, #flags li::before, #checks li::before, #missing li::before {
+    position: absolute; left: 0; font-weight: 700; }
+  #pros li::before { content: "+"; color: var(--good); }
+  #cons li::before { content: "−"; color: var(--bad); }
+  #missing li::before { content: "?"; color: var(--warn); }
+  #flags li::before { content: "!"; color: var(--bad); }
+  #checks li::before { content: "○"; color: var(--muted); }
+  #criteria li { display: grid; grid-template-columns: 70px 1fr; gap: 4px 12px; align-items: center;
+                 padding: 8px 0; border-bottom: 1px solid var(--line); }
+  #criteria li:last-child { border-bottom: 0; }
+  #criteria b { font-weight: 600; }
+  #criteria small { grid-column: 2; color: var(--muted); font-size: 12px; }
+  #nearby li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0;
+               border-bottom: 1px solid var(--line); }
+  #nearby li span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  #nearby li.note { display: block; border: 0; color: var(--muted); font-size: 12px; }
+  #numberForm { display: flex; gap: 8px; margin-top: 10px; }
+  #numberForm button { flex: none; }
+  .credit { margin-top: 10px; font-size: 11px; color: var(--muted); }
+  #market { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  #marketRows li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0;
+                   border-bottom: 1px solid var(--line); }
+  #marketRows li:last-child { border-bottom: 0; }
+  #marketRows li span:first-child { color: var(--muted); }
+  #marketRows li span:last-child { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #marketPoints li { margin-top: 6px; padding: 7px 10px; border-radius: 8px; background: var(--accent-soft); }
+  #marketNote { margin-top: 8px; color: var(--muted); font-size: 12px; }
+  #freshness { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+               margin-bottom: 12px; font-size: 12px; }
+  #freshness button { flex: none; }
+</style>
+<header class="topbar">
+  <span class="brand">Участки</span>
+  <nav><a href="list.html" target="_blank">Мои участки</a><a href="settings.html" target="_blank">Настройки</a></nav>
+</header>
+<main>
+  <p id="message" class="badge" aria-live="polite">Читаю страницу…</p>
+  <ul id="lines"></ul>
+  <form id="numberForm" hidden>
+    <input type="text" id="number" placeholder="Кадастровый номер 50:23:0010101:123" autocomplete="off">
+    <button type="submit" class="ghost">Проверить</button>
+  </form>
+  <section id="report" hidden>
+    <div class="card" id="verdict">
+      <div class="scoreline"><strong id="total"></strong><span id="score" class="muted"></span></div>
+      <div class="meter"><i id="meter"></i></div>
+      <p id="known"></p>
+      <p id="title"></p>
+      <div id="facts"></div>
+      <p id="history" hidden></p>
+    </div>
+    <ul id="reasons"></ul>
+    <button id="add" type="button" class="primary">Добавить в Telegram</button>
+    <p id="note"></p>
+    <div id="freshness"><span id="checkedAt" class="muted"></span>
+      <button id="again" type="button" class="ghost">Проверить заново</button></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="card" data-panel="summary">
+      <div id="market" hidden>
+        <h3 id="marketTitle"></h3>
+        <ul id="marketRows"></ul>
+        <ul id="marketPoints"></ul>
+        <p id="marketNote"></p>
+      </div>
+      <h3 id="prosHead">Плюсы</h3><ul id="pros"></ul>
+      <h3 id="consHead">Минусы</h3><ul id="cons"></ul>
+      <h3 id="missingHead">Чего не хватает</h3><ul id="missing"></ul>
+      <div id="slot"></div>
+    </div>
+    <div class="card" data-panel="criteria"><ul id="criteria"></ul></div>
+    <div class="card" data-panel="around">
+      <p id="nearbyHead" class="muted">Данных о том, что рядом, нет: не найдено место участка.</p>
+      <ul id="nearby"></ul>
+      <p class="credit">Карта и маршруты: участники OpenStreetMap, FOSSGIS ·
+        <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">исправить карту</a></p>
+    </div>
+    <div class="card" data-panel="checks">
+      <h3 id="flagsHead">Красные флаги</h3><ul id="flags"></ul>
+      <h3>Проверить до звонка</h3><ul id="checks"></ul>
+    </div>
+  </section>
+</main>
+<script src="demo.js"></script>
+<script src="api.js"></script>
+<script src="ui.js"></script>
+<script src="collect.js"></script>
+<script src="popup.js"></script>
+</html>

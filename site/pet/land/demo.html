@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Участки — демо проверки объявления</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#04060b;display:flex;align-items:center;justify-content:center;padding:24px;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1c2420}
+.win{position:relative;width:min(1180px,100%);height:min(820px,100%);display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#e9ebee;border-bottom:1px solid #d5d8dd}
+.dots{display:flex;gap:7px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#c3c7cd}
+.url{flex:1;min-width:0;padding:6px 14px;border-radius:8px;background:#fff;color:#5b6370;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ext{display:flex;align-items:center;gap:8px;padding:12px 20px;border:0;border-radius:10px;background:#d9480f;color:#fff;font-family:inherit;font-size:15px;font-weight:700;line-height:20px;cursor:pointer;white-space:nowrap;animation:pulse 1.6s ease-out infinite}
+.ext svg{width:18px;height:18px}
+.ext:hover{background:#c23f0c}
+.ext[aria-expanded="true"]{background:#a93709}
+.ext.used{animation:none}
+.ext:focus-visible{outline:3px solid #152242;outline-offset:2px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,72,15,.65)}70%,100%{box-shadow:0 0 0 12px rgba(217,72,15,0)}}
+@media (prefers-reduced-motion:reduce){.ext{animation:none;box-shadow:0 0 0 4px rgba(217,72,15,.3)}}
+.page{flex:1;overflow:auto;background:#fff;color:#152242;container-type:inline-size}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.head{border-bottom:1px solid #e7e9f1}
+.head .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.logo{font-weight:800;font-size:19px;color:#1d63d8;letter-spacing:-.02em;white-space:nowrap}
+.head nav{display:flex;gap:18px;font-size:14px;flex:1;white-space:nowrap;overflow:hidden}
+.head nav b{color:#1d63d8}
+.btn{display:block;border:0;border-radius:8px;padding:10px 16px;font:600 14px/20px inherit;font-family:inherit;cursor:pointer;background:#1d63d8;color:#fff;text-align:center;white-space:nowrap}
+.btn.soft{background:#eaf1fd;color:#1d63d8}
+.crumbs{color:#737a8e;font-size:13px;margin:16px 0 10px}
+h1{font-size:28px;line-height:1.25;margin-bottom:6px}
+.place{font-size:14px;margin-bottom:4px}
+.place span{color:#1d63d8}
+.meta{color:#737a8e;font-size:13px;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;padding-bottom:40px}
+.big{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#dfe7ee}
+.big svg{display:block;width:100%;height:100%}
+.count{position:absolute;right:12px;bottom:12px;background:rgba(12,18,32,.72);color:#fff;border-radius:6px;padding:2px 10px;font-size:13px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 24px}
+.thumbs button{border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:none;cursor:pointer;aspect-ratio:16/10}
+.thumbs button[aria-pressed="true"]{border-color:#1d63d8}
+.thumbs svg{display:block;width:100%;height:100%}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin-bottom:28px}
+.facts div span{display:block;color:#737a8e;font-size:13px}
+.facts div b{font-size:18px}
+h2{font-size:20px;margin:0 0 12px}
+.main p{margin-bottom:28px}
+dl{display:grid;grid-template-columns:200px 1fr;margin-bottom:28px;font-size:14px}
+dt,dd{padding:9px 0;border-bottom:1px solid #eef0f5}
+dt{color:#737a8e}
+.map{display:block;width:100%;aspect-ratio:16/8;border-radius:12px;margin-bottom:28px}
+.similar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.similar div{border:1px solid #e7e9f1;border-radius:12px;padding:12px 14px;font-size:13px;color:#737a8e}
+.similar b{display:block;font-size:17px;color:#152242}
+.side{position:sticky;top:16px;border-radius:12px;padding:20px;box-shadow:0 0 0 1px #e7e9f1,0 10px 30px rgba(21,34,66,.08)}
+.price{font-size:30px;font-weight:700;white-space:nowrap}
+.per{color:#737a8e;font-size:14px;margin-bottom:16px}
+.side .btn{width:100%;margin-bottom:8px}
+.seller{display:flex;gap:12px;align-items:center;margin-top:12px;padding-top:16px;border-top:1px solid #eef0f5}
+.seller i{width:44px;height:44px;border-radius:50%;background:#eaf1fd;color:#1d63d8;display:grid;place-items:center;font-style:normal;font-weight:700;flex:none}
+.seller span{display:block;color:#737a8e;font-size:13px}
+@container (max-width:760px){.cols{grid-template-columns:1fr}.side{position:static;order:-1}.head nav{visibility:hidden}h1{font-size:22px}dl{grid-template-columns:130px 1fr}.similar{grid-template-columns:1fr}}
+.pop{position:absolute;top:76px;right:10px;width:420px;max-width:calc(100% - 20px);height:min(640px,calc(100% - 86px));border:1px solid #cfd4da;border-radius:12px;background:#f3f4f0;box-shadow:0 18px 50px rgba(10,20,30,.3)}
+.pop[hidden]{display:none}
+@media (max-width:600px){body{padding:0}.win{height:100%;border-radius:0}.dots{display:none}}
+</style>
+
+<div class="win">
+  <div class="bar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="url">example.test/uchastok/berezki-10-sot</div>
+    <button class="ext" type="button" aria-expanded="false" aria-controls="pop">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="12" height="12" rx="3"/></svg>
+      Проверить участок
+    </button>
+  </div>
+
+  <main class="page">
+    <header class="head"><div class="wrap"><span class="logo">Межа</span><nav><span>Квартиры</span><span>Дома</span><b>Участки</b><span>Коммерция</span><span>Ипотека</span></nav><span class="btn soft">Разместить объявление</span></div></header>
+    <div class="wrap">
+      <div class="crumbs">Купить участок › Московская область › посёлок Берёзки</div>
+      <h1>Участок 10 сот ИЖС у леса</h1>
+      <div class="place">Московская область, посёлок Берёзки · <span>38 км от МКАД</span></div>
+      <div class="meta">Обновлено сегодня · вымышленное объявление для демо</div>
+      <div class="cols">
+        <div class="main">
+          <div class="big"><span id="view"></span><span class="count" id="count">1 из 4</span></div>
+          <div class="thumbs" id="thumbs"></div>
+          <div class="facts">
+            <div><span>Площадь</span><b>10 сот</b></div>
+            <div><span>Статус земли</span><b>ИЖС</b></div>
+            <div><span>Электричество</span><b>15 кВт</b></div>
+            <div><span>Газ</span><b>по границе</b></div>
+          </div>
+          <h2>Описание</h2>
+          <p>Крайний участок, граничит с лесом. Ровный, правильной формы. Газ по границе, есть технические условия, электричество 15 кВт. Асфальт до участка, посёлок жилой круглый год, зимой дорогу чистят.</p>
+          <h2>Об участке</h2>
+          <dl>
+            <dt>Кадастровый номер</dt><dd>50:00:0000000</dd>
+            <dt>Назначение</dt><dd>индивидуальное жилищное строительство</dd>
+            <dt>Форма</dt><dd>прямоугольник, ровный</dd>
+            <dt>Подъезд</dt><dd>асфальт до участка</dd>
+            <dt>Коммуникации</dt><dd>газ по границе (есть ТУ), электричество 15 кВт</dd>
+          </dl>
+          <h2>Расположение</h2>
+          <svg class="map" viewBox="0 0 640 320" role="img" aria-label="Схема расположения участка" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="320" fill="#eef0ea"/>
+            <path d="M0 0h250c-20 60 30 90 0 150S80 230 0 215z" fill="#cbe2bd"/>
+            <path d="M470 320c10-70 80-60 90-120s50-50 80-60v180z" fill="#bcd9ef"/>
+            <path d="M0 250c160-10 260-60 400-60s180-30 240-60" fill="none" stroke="#fff" stroke-width="14"/>
+            <path d="M330 320V196M330 120h170M400 190V60" fill="none" stroke="#fff" stroke-width="7"/>
+            <g fill="#dfe0da"><path d="M270 130h50v44h-50zM345 134h44v40h-44zM415 134h50v40h-50zM345 70h44v40h-44zM415 70h50v40h-50z"/></g>
+            <path d="M262 76h56v44h-56z" fill="#1d63d8" fill-opacity=".25" stroke="#1d63d8" stroke-width="2.5"/>
+            <path d="M290 98c-12-18-16-24-16-32a16 16 0 0 1 32 0c0 8-4 14-16 32z" fill="#1d63d8"/><circle cx="290" cy="66" r="6" fill="#fff"/>
+            <g font-size="12" fill="#56705a"><text x="70" y="90">лес</text><text x="575" y="280" fill="#3f6f93">пруд</text></g>
+          </svg>
+          <h2>Похожие участки рядом</h2>
+          <div class="similar">
+            <div><b>4 900 000 ₽</b>11 сот · деревня Сосновка</div>
+            <div><b>5 600 000 ₽</b>12 сот · село Ключи</div>
+            <div><b>3 600 000 ₽</b>8 сот · посёлок Дубки</div>
+          </div>
+        </div>
+        <aside class="side">
+          <div class="price">4 200 000 ₽</div>
+          <div class="per">420 000 ₽ за сотку</div>
+          <button class="btn" type="button" id="phone">Показать телефон</button>
+          <button class="btn soft" type="button">Написать</button>
+          <div class="seller"><i>С</i><div><b>Собственник</b><span>пример, продавца нет</span></div></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <iframe class="pop" id="pop" title="Расширение «Участок: проверить»" hidden></iframe>
+</div>
+
+<script>
+const button = document.querySelector('.ext');
+const pop = document.getElementById('pop');
+function toggle(open) {
+  pop.hidden = !open;
+  if (open) button.classList.add('used');
+  button.setAttribute('aria-expanded', String(open));
+  if (open && !pop.getAttribute('src')) pop.src = 'popup.html';
+}
+button.addEventListener('click', () => toggle(pop.hidden));
+document.querySelector('.page').addEventListener('click', () => toggle(false));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') toggle(false); });
+
+// галерея: четыре нарисованных кадра вместо фотографий
+const sky = '<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fbbe0"/><stop offset="1" stop-color="#e8f1f6"/></linearGradient>';
+const pine = (x, y, h, c) => `<path d="M${x} ${y - h}l${h * .2} ${h * .38}h-${h * .08}l${h * .2} ${h * .34}h-${h * .09}l${h * .2} ${h * .28}h-${h * .86}l${h * .2}-${h * .28}h-${h * .09}l${h * .2}-${h * .34}h-${h * .08}z" fill="${c}"/>`;
+const forest = (base, h, c, shift) => Array.from({ length: 30 }, (_, i) => pine(i * 24 + shift, base + (i % 3) * 4, h + (i * 37 % 29), c)).join('');
+const scene = (inner) => `<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><defs>${sky}</defs><rect width="640" height="400" fill="url(#s)"/>${inner}</svg>`;
+const land = forest(190, 70, '#5d8266', 0) + forest(212, 80, '#3d6347', 11) + '<path d="M0 205h640v195H0z" fill="#90a862"/>';
+const posts = (pts) => pts.map(([x, y, h]) => `<path d="M${x} ${y}v-${h}" stroke="#6b5136" stroke-width="${h / 8}"/>`).join('');
+const SCENES = [
+  scene(land + '<path d="M60 400 200 250h250l150 150z" fill="#abbd74"/>' + posts([[60,398,46],[130,323,34],[200,252,22],[450,252,22],[525,325,34],[600,398,46],[325,252,22]])),
+  scene(land + '<path d="M250 400 310 215h22l120 185z" fill="#6d7178"/><path d="M322 228v24m6 30 6 34m10 30 8 46" stroke="#f4f4ee" stroke-width="3" fill="none"/>' + posts([[120,380,120],[210,300,80],[270,245,46]]) + '<path d="M120 262 210 222l60-22" stroke="#4a4a4a" fill="none"/>'),
+  scene(forest(300, 170, '#4c7356', 6) + forest(360, 190, '#2f5139', 0) + '<path d="M0 340c200-30 420 20 640-12v72H0z" fill="#7d9853"/>'),
+  '<svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice"><rect width="640" height="400" fill="#f4f2ea"/><g fill="none" stroke="#b9b4a2" stroke-width="1.5"><path d="M40 60h150v140H40zM40 200h150v150H40zM450 60h150v140H450zM450 200h150v150H450zM190 200h260v150H190z"/></g><path d="M190 60h260v140H190z" fill="#1d63d833" stroke="#1d63d8" stroke-width="3"/><path d="M0 376h640" stroke="#cfcabb" stroke-width="22"/><g font-size="16" fill="#152242" text-anchor="middle"><text x="320" y="126">10 сот</text><text x="320" y="150" font-size="12">50:00:0000000</text><text x="320" y="44" fill="#3f6b48">лес</text><text x="320" y="381" font-size="12">проезд</text></g></svg>'
+];
+const view = document.getElementById('view'), thumbs = document.getElementById('thumbs');
+function show(n) {
+  view.innerHTML = SCENES[n];
+  document.getElementById('count').textContent = `${n + 1} из ${SCENES.length}`;
+  [...thumbs.children].forEach((t, i) => t.setAttribute('aria-pressed', String(i === n)));
+}
+SCENES.forEach((svg, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.innerHTML = svg; b.setAttribute('aria-label', `Кадр ${i + 1}`);
+  b.addEventListener('click', () => show(i));
+  thumbs.append(b);
+});
+show(0);
+view.style.display = 'contents';
+document.getElementById('phone').addEventListener('click', (e) => { e.target.textContent = 'В демо номера нет'; });
+</script>
+</html>

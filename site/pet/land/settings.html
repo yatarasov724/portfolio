@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Настройки поиска</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .tabs { position: sticky; top: 0; z-index: 2; }
+  .card > p { margin-bottom: 4px; color: var(--muted); font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 0;
+         border-top: 1px solid var(--line); }
+  .card > p + .row { margin-top: 10px; }
+  .name { flex: 1 1 130px; font-weight: 600; }
+  .row.changed .name::after { content: ""; display: inline-block; width: 7px; height: 7px; margin-left: 8px;
+                              border-radius: 50%; background: var(--accent); vertical-align: middle; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px;
+              margin-left: auto; }
+  .field { display: flex; align-items: center; gap: 6px; }
+  .field input[type="text"] { width: 104px; text-align: right; font-variant-numeric: tabular-nums; }
+  .unit { min-width: 28px; color: var(--muted); font-size: 12px; }
+  .check { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .note { flex-basis: 100%; text-align: right; color: var(--muted); font-size: 12px; }
+  .error { flex-basis: 100%; padding: 6px 10px; border-radius: 8px; background: var(--bad-soft); color: var(--bad); }
+  .error:empty { display: none; }
+  .places { flex-basis: 100%; display: grid; gap: 6px; }
+  .places:empty { display: none; }
+  .places div { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+  .place { padding: 4px 10px; border-radius: 8px; background: var(--accent-soft); font-weight: 600; }
+  form input[type="text"] { width: 240px; }
+  #summary { color: var(--muted); }
+  .footer { display: flex; justify-content: flex-end; margin-top: 20px; }
+  #message { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); max-width: min(680px, 92vw);
+             padding: 10px 18px; border-radius: 10px; background: var(--ink); color: var(--bg); font-weight: 600;
+             box-shadow: 0 8px 30px rgb(0 0 0 / 25%); z-index: 3; }
+  #message:empty { display: none; }
+</style>
+<header class="topbar">
+  <span class="brand">Участки</span>
+  <nav><a href="list.html">Мои участки</a><a href="settings.html" aria-current="page">Настройки</a></nav>
+</header>
+<main class="page">
+  <h1>Настройки поиска</h1>
+  <p id="summary"></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="groups"></div>
+  <div class="footer"><button id="all" type="button" class="ghost danger" hidden>Сбросить всё к значениям из профиля</button></div>
+  <p id="message" aria-live="polite">Загружаю…</p>
+</main>
+<script src="demo.js"></script>
+<script src="api.js"></script>
+<script src="ui.js"></script>
+<script src="settings.js"></script>
+</html>

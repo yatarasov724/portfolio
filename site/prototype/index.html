@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aegis AI · интерактивное демо</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--t:#333;--g:rgba(51,51,51,.64);--line:#dedede;--p:#6857f0;--red:#c7142d;--ok:#2e9e5c;--warn:#f3b846;--f:'Inter','Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#090b0e;overflow:hidden;font-family:var(--f);color:var(--t);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+/* top bar (outside the product) */
+.top{position:fixed;left:0;right:0;top:0;height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;color:#9aa7b4;background:#090b0e;border-bottom:1px solid #1f2832;font:400 12px/1 'JetBrains Mono',monospace;z-index:5}
+.top a{color:#7cf0c4;text-decoration:none;white-space:nowrap}
+.top .mid{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .r{display:flex;gap:10px;align-items:center}
+.top select,.top .rs{background:#10141a;color:#e8edf2;border:1px solid #1f2832;border-radius:6px;padding:6px 10px;font:400 12px 'JetBrains Mono',monospace}
+.top select option{color:#222}
+.top .rs:hover,.top select:hover{border-color:#7cf0c4}
+.view{position:fixed;left:0;right:0;top:44px;bottom:0}
+.stage{position:absolute;left:0;top:0;width:1440px;height:800px;background:#fff;overflow:hidden;font-size:14px;line-height:20px}
+/* nav */
+.menu{position:absolute;left:0;top:0;width:280px;height:100%;overflow:hidden}
+.menu{background:#101830}.menu .mtop,.menu .mi{display:block;background:url(app/menu.png) 0 0/281px 1080px}
+.menu .mtop{height:152px}.menu .mi{--h:clamp(33px,calc((100% - 352px) / 11),40px);height:var(--h);background-position:0 calc(var(--y) * -1px + (var(--h) - 40px) / 2)}
+.menu .mi:hover{filter:brightness(1.25)}
+.menu::after{content:"";position:absolute;left:0;bottom:0;width:281px;height:200px;background:url(app/menu.png) 0 100%/281px 1080px}
+.menu .hit{z-index:1;position:absolute;left:8px;width:264px;height:40px;border-radius:8px;cursor:pointer}
+.menu .hit:hover{background:rgba(255,255,255,.06)}
+.sub{position:absolute;left:280.5px;top:0;width:280px;height:100%;background:#fafafa;overflow:hidden}
+.sub h4{margin:0;position:absolute;left:20px;top:16px;font:600 14px/20px var(--f)}
+.sbtn{position:absolute;left:8px;width:264px;height:32px;border:0;border-radius:8px;background:transparent;display:flex;align-items:center;gap:4px;padding:0 12px;font:500 14px/20px var(--f);text-align:left}
+.sbtn:hover{background:#eaeaea}
+.sbtn svg{width:16px;height:16px;flex:none}
+.sub .lbl{position:absolute;left:20px;font:600 14px/20px var(--f)}
+#chats{position:absolute;left:0;right:0;top:160px;padding:0 8px}
+#chats .ci{display:block;height:32px;margin:4px 0;padding:0 12px;border-radius:8px;font-size:14px;line-height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background .15s}
+#chats .ci:hover{background:#f0f0f0}
+#chats .ci.on{background:#eaeaea}
+#chats .ci.new{animation:slidein .4s ease both}
+#chats .yl{font:600 14px/20px var(--f);height:36px;padding:8px 12px 0}
+@keyframes slidein{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+/* main */
+.main{position:absolute;left:560px;top:0;right:0;bottom:0;background:#fff}
+.scroll{position:absolute;left:0;right:0;top:0;height:calc(100% - 160px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#d6d6d6 transparent}
+.col{width:min(800px,64%);margin:0 auto;padding:32px 0 40px;min-height:100%;position:relative}
+.col.empty{display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+/* empty state */
+.hello{display:flex;flex-direction:column;gap:24px;animation:fadeup .5s ease both}
+.hello .hd{text-align:center}
+.hello h2{margin:0 0 8px;font:700 20px/26px var(--f)}
+.hello p{margin:0;font-size:14px;line-height:20px;opacity:.8}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sc{height:76px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;font-size:14px;line-height:20px;transition:background .15s,border-color .15s,transform .15s}
+.sc:hover{background:#f6f6f6}
+.sc:active{transform:scale(.99)}
+.sc i{flex:none;width:18px;height:18px;background-size:18px;background-repeat:no-repeat;margin:-1px 0 -1px -1px}
+.sc span{flex:none}.sc.more{animation:fadeup .45s ease both}
+.abtn{align-self:center;height:32px;border:0;background:transparent;border-radius:8px;padding:0 8px;display:flex;align-items:center;gap:6px;font:500 14px/20px var(--f)}
+.abtn:hover{background:#f3f3f3}
+.abtn svg{width:16px;height:16px}
+@keyframes fadeup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* turns */
+.turn{display:flex;flex-direction:column;gap:24px;margin-bottom:24px}
+.ub{align-self:flex-end;background:#f6f6f6;border-radius:8px;padding:16px;font-size:14px;line-height:20px;max-width:800px;animation:fadeup .35s ease both}
+.am{display:block}
+.ah{height:20px;display:flex;align-items:center;justify-content:space-between;font-size:14px;line-height:20px}
+.ah .hl{display:flex;align-items:center;gap:4px;color:var(--g)}
+.ah .hl svg{width:16px;height:16px}
+.ah .hr{display:flex;align-items:center;gap:4px;font-weight:500;cursor:pointer;border:0;background:none;padding:0;height:20px}
+.ah .hr{white-space:nowrap}.ah .hr svg{width:16px;height:16px;flex:none}.ah .hr .chev{transition:transform .3s}
+.ah.open .hr .chev{transform:rotate(180deg)}
+.ah.norotate .chev{transform:none}
+.ah.cl .chev{transform:rotate(-90deg)}
+.tm{margin-left:4px;font-variant-numeric:tabular-nums}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.88)}50%{opacity:1;transform:scale(1.08)}}
+.spin{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.shimmer{background:linear-gradient(90deg,rgba(51,51,51,.64) 30%,rgba(51,51,51,.25) 50%,rgba(51,51,51,.64) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shim 1.6s linear infinite}
+@keyframes shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.cp{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s ease}
+.cp.closed{grid-template-rows:0fr}
+.cp:not(.closed)+.ansbox{margin-top:12px}
+.cp>div{overflow:hidden;min-height:0}
+.steps{padding-top:3px;display:flex;flex-direction:column;gap:8px;padding-bottom:2px}
+.step{display:flex;align-items:center;gap:4px;height:20px;font-size:14px;font-weight:500;animation:fadeup .3s ease both}
+.step .si{width:16px;height:16px;flex:none;position:relative}
+.step .er{color:var(--red);margin-left:20px}
+.sp{display:block;width:16px;height:16px;border-radius:50%;border:2px solid #dcd8f7;border-top-color:var(--p);animation:spin .8s linear infinite}
+.ans{padding-top:6px;font-size:14px;line-height:20px}
+.ans p{margin:0 0 20px}
+.ans p.t{margin-bottom:0}
+.ans p.t+p:not(.t){margin-top:20px}
+.ans strong{font-weight:700}
+.ans a,.lk{color:var(--p);font-weight:500;text-decoration:none;cursor:pointer}
+.ans a:hover{text-decoration:underline}
+.src{border-top:1px solid var(--line);margin-top:10px;height:40px;display:flex;align-items:center}
+.src .sl{width:152px;color:var(--g)}
+.src a{display:inline-flex;align-items:center;gap:4px}
+.acard{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:16px;margin-top:6px}
+.acard>p{margin:0}
+.acard .src{margin-top:-6px}
+.stats{display:flex;gap:10px}
+.stat{width:92px;height:70px;border-radius:8px;background:#f6f6f6;padding:12px 16px;display:flex;flex-direction:column;justify-content:space-between}
+.stat b{font:500 20px/24px var(--f)}
+.stat span{font-size:12px;line-height:16px}
+.stat.c{background:#fdebeb;color:var(--red)}
+.alert{display:flex;gap:8px;border-radius:8px;background:#fdebeb;padding:16px}
+.alert svg{width:20px;height:20px;flex:none}
+.alert .at{font-weight:500}
+.alert b{font-weight:700}
+.chips{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{height:32px;border:1px solid #dfe2e9;background:#fff;border-radius:8px;padding:0 12px;font-size:14px;transition:background .15s,transform .15s}
+.chip:hover{background:#f6f6f6}
+.chip:active{transform:scale(.98)}
+.chip[disabled]{opacity:.5;cursor:default}
+.red{color:var(--red)}
+.btnline{margin-top:12px}
+.pill{height:32px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:0 12px;font-size:14px}
+.pill:hover{background:#f6f6f6}
+/* tables */
+.tw{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cfd3dc transparent;padding-bottom:4px}
+.tw table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px;line-height:20px;white-space:nowrap}
+.tw th{background:#eef1f8;text-align:left;font-weight:400;height:40px;padding:0 16px}
+.tw th:first-child{border-radius:8px 0 0 8px}.tw th:last-child{border-radius:0 8px 8px 0}
+.tw td{height:40px;padding:0 16px;border-bottom:1px solid #e6e6e6}
+.tw tr:last-child td{border-bottom-color:#cfcfcf}
+.tw td a{color:var(--p);font-weight:500}
+.pre .tw tr.blk:not(.on){opacity:0}
+tr.blk{transition:opacity .4s}
+.kv{display:flex;flex-direction:column}
+.kv div{display:flex;height:36px;align-items:center;border-bottom:1px solid #eee}
+.kv div span:first-child{width:152px;color:var(--g)}
+.ans ul{margin:0 0 20px;padding-left:20px}.ans li{margin:0 0 6px}
+.ans h5{margin:0 0 8px;font:700 14px/20px var(--f)}
+.grey{background:#f6f6f6;border-radius:8px;padding:16px;margin:0 0 20px}
+.grey p{margin:0}.ans .sec2{margin:4px 0 0}
+.srcs a{margin-right:20px}
+/* streaming */
+.pre .w:not(.on){opacity:0}
+.w{transition:opacity .3s}
+.blk{transition:opacity .45s ease,transform .45s ease}
+.pre .blk:not(.on):not(tr){opacity:0;transform:translateY(8px)}
+/* history compress */
+.hist{display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s cubic-bezier(.5,0,.2,1),opacity .6s;}
+.hist>div{overflow:hidden;min-height:0}
+.hist.dim{opacity:.5}
+.hist.closed{grid-template-rows:0fr;opacity:0}
+.sumb{margin-top:0}
+.sweep{position:relative;overflow:hidden}
+.sweep::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(104,87,240,.12) 50%,transparent 70%);transform:translateX(-100%);animation:sweep 1.4s ease-in-out infinite}
+@keyframes sweep{to{transform:translateX(100%)}}
+.sysline{font-size:12px;line-height:16px;color:var(--g);padding:4px 0}
+.sysline b{color:var(--t);font-weight:500}
+.bar{height:6px;border-radius:3px;background:#eee;overflow:hidden;margin:8px 0 4px;width:320px}
+.bar i{display:block;height:100%;background:var(--p);border-radius:3px;transition:width .9s ease}
+/* error plate */
+.eplate{display:flex;gap:8px;border-radius:8px;background:#fdebeb;padding:16px;animation:fadeup .35s ease both}
+.eplate svg{width:20px;height:20px;flex:none}
+.eplate .at{font-weight:500;font-size:14px;line-height:20px}
+.eplate .ad{font-size:14px;line-height:20px}
+/* composer */
+.comp{z-index:4;position:absolute;left:560px;right:0;margin:0 auto;bottom:24px;width:min(800px,calc((100% - 560px) * .64));height:120px}
+.ta{position:relative;width:100%;height:100px;border:1px solid var(--line);border-radius:8px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.ta.f{border-color:var(--p);box-shadow:0 0 0 3px rgba(104,87,240,.12)}
+.ta textarea{position:absolute;inset:0;width:100%;height:100%;border:0;outline:0;resize:none;background:transparent;font:14px/20px var(--f);padding:10px 56px 10px 12px;color:var(--t)}
+.ta textarea::placeholder{color:var(--g)}
+.send{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#f6f6f6;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.send svg{width:16px;height:16px}
+.send.on{background:var(--p);border-color:var(--p)}
+.send.on:hover{background:#5848de}
+.send.stop{background:var(--p);border-color:var(--p)}
+.hint{position:absolute;left:0;top:104px;font-size:12px;line-height:16px;color:var(--g)}
+.hint.warn{color:#b07400}.hint.crit{color:var(--red)}
+/* dropdown */
+.dd{position:absolute;left:560px;right:0;margin:0 auto;width:min(800px,calc((100% - 560px) * .64));bottom:156px;max-height:300px;background:#fff;border:1px solid #e5e9f0;border-radius:12px;box-shadow:0 8px 28px rgba(20,24,40,.12);overflow-y:auto;padding:8px 0;display:none;scrollbar-width:thin;scrollbar-color:#b8bdc7 transparent;z-index:6;transform-origin:bottom center}
+.dd.show{display:block;animation:ddin .16s ease both}
+@keyframes ddin{from{opacity:0;transform:translateY(6px) scale(.99)}to{opacity:1;transform:none}}
+.dd .sec{font-size:12px;line-height:16px;color:var(--g);padding:8px 16px 4px}
+.dd .it{display:flex;align-items:center;gap:16px;height:34px;padding:0 16px;font-size:14px;line-height:20px;cursor:pointer;white-space:nowrap}
+.dd .it .d{color:#9aa0a8;overflow:hidden;text-overflow:ellipsis}
+.dd .it.a{background:#eceef1}
+.dd hr{border:0;border-top:1px solid #eceef1;margin:6px 16px}
+.dd .none{padding:14px 16px;color:var(--g);font-size:14px}
+/* toasts */
+.toast{position:absolute;left:50%;bottom:150px;transform:translate(-50%,10px);background:#222a;backdrop-filter:blur(6px);background:rgba(34,34,40,.92);color:#fff;border-radius:8px;padding:10px 16px;font-size:14px;line-height:20px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.etoast{position:absolute;right:16px;top:16px;width:520px;height:52px;border-radius:8px;background:#e5192f;color:#fff;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:14px;z-index:9;transform:translateY(-70px);opacity:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.etoast.show{transform:none;opacity:1}
+.etoast svg{width:20px;height:20px}
+.etoast .tx{flex:1}
+.etoast button{background:none;border:0;color:#fff;padding:0 8px;font-size:14px}
+.etoast .x{border-left:1px solid rgba(255,255,255,.4);margin-left:4px;padding-left:12px}
+/* not configured */
+.nc{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:3;text-align:center}
+.stage:has(.nc.show) .comp{display:none}
+.nc.show{display:flex;animation:fadeup .4s ease both}
+.nc h3{margin:8px 0 0;font:700 14px/20px var(--f)}
+.nc p{margin:0;font-size:14px;line-height:20px}
+.nc .pill{margin-top:12px}
+.caret{display:inline-block;width:2px;height:15px;background:var(--p);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@font-face{font-family:'Site Sans';src:url(/fonts/golos-text-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:'Site Sans';src:url(/fonts/golos-text-cyrillic-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Site Mono';src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2190-21FF}
+@font-face{font-family:'Site Mono';src:url(/fonts/jetbrains-mono-cyrillic-wght-normal.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* оболочка демо в стиле сайта; интерфейс продукта внутри не меняется */
+html,body{background:#04060b}
+.top{height:56px;padding:0 clamp(12px,4vw,32px);background:#04060b;border-bottom:1px solid rgba(241,242,246,.14);color:#a9aebf;font:400 13px/1 'Site Mono',monospace}
+.top a{display:inline-flex;align-items:center;min-height:40px;color:#f1f2f6}
+.top a:hover{color:#9d8cff}
+.top .mid{font:400 14px/1.3 'Site Sans',sans-serif}
+.top select,.top .rs{height:36px;background:#04060b;color:#f1f2f6;border:1px solid rgba(241,242,246,.16);border-radius:999px;padding:0 16px;font:400 14px 'Site Sans',sans-serif;white-space:nowrap}
+.top select:hover,.top .rs:hover{border-color:#6a55f2}
+.top a:focus-visible,.top select:focus-visible,.top .rs:focus-visible{outline:2px solid #6a55f2;outline-offset:3px}
+.view{top:56px}
+@media (max-width:900px){
+  .menu,.sub,.top .mid{display:none}
+  .main{left:0}
+  .col{width:calc(100% - 32px);padding:20px 0 32px}
+  .cards{grid-template-columns:1fr;gap:10px}
+  .sc{height:auto}
+  .comp,.dd{left:0;width:calc(100% - 24px)}
+  .ta textarea{font-size:16px}
+  .hint{white-space:nowrap}
+  .etoast{left:12px;right:12px;width:auto}
+  .toast{width:max-content;max-width:calc(100% - 24px)}
+  .stats{flex-wrap:wrap}
+  .bar{width:100%}
+  .kv div span:first-child,.src .sl{width:110px;flex:none}
+  .dd .it{gap:10px}.dd .it .d{min-width:0}
+  .top{gap:8px}
+  .top a{font-size:12px}
+  .top .r{min-width:0;gap:8px}
+  .top select{min-width:0;width:150px;padding:0 10px;font-size:13px}
+  .top .rs{padding:0 12px;font-size:13px}
+}
+/* телефон боком: поле ввода ниже, меню команд не выше экрана */
+@media (max-width:900px) and (max-height:500px){
+  .comp{height:80px;bottom:8px}
+  .ta{height:60px}
+  .hint{top:64px}
+  .scroll{height:calc(100% - 92px)}
+  .dd{bottom:76px;max-height:calc(100% - 84px)}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <a href="/#aegis">← К кейсу</a>
+  <div class="mid">Aegis AI · интерактивное демо · все данные вымышленные</div>
+  <div class="r">
+    <select id="states" aria-label="Состояния">
+      <option value="">Состояния…</option>
+      <option value="long">Длинный запрос (пример)</option>
+      <option value="data">Данные не получены</option>
+      <option value="decl">Отказ на запрос</option>
+      <option value="auth">Ошибка авторизации LLM</option>
+      <option value="internal">Внутренняя ошибка</option>
+      <option value="plat">Нет данных от платформы</option>
+      <option value="toast">Уведомление об ошибке</option>
+      <option value="cfg">Ассистент не настроен</option>
+    </select>
+    <button class="rs" id="reset" type="button">Сбросить</button>
+  </div>
+</div>
+
+<div class="view"><div class="stage" id="stage">
+  <aside class="menu" id="menu"><div class="mtop"></div></aside>
+  <aside class="sub">
+    <h4>Aegis AI</h4>
+    <button class="sbtn" id="newChat" style="top:48px" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.4" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg>New chat</button>
+    <button class="sbtn" id="search" style="top:88px" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="#333" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3L13.5 13.5"/></svg>Search</button>
+    <div class="lbl" style="top:132px">Chats</div>
+    <div id="chats"></div>
+  </aside>
+  <main class="main">
+    <div class="scroll" id="scroll"><div class="col empty" id="col"></div></div>
+    <div class="nc" id="nc"><img src="app/ill.png" width="150" height="134" alt=""><h3>Assistant is not configured</h3><p>The assistant configuration has errors. Contact your administrator.</p><button class="pill" id="goMon" type="button">Go to Monitoring</button></div>
+    <div class="etoast" id="etoast"><svg viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 13.5v.5" stroke-linecap="round"/></svg><span class="tx" id="etx">Request failed. Try again.</span><button type="button" id="eact">Retry</button><button class="x" type="button" id="ex" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+  </main>
+  <div class="dd" id="dd"></div>
+  <div class="comp">
+    <div class="ta" id="ta"><textarea id="inp" rows="3" placeholder="Describe the task or press &quot;/&quot; for scenarios and commands" spellcheck="false"></textarea>
+      <button class="send" id="send" type="button" aria-label="Send"></button></div>
+    <div class="hint" id="hint">Context: 24% (12K of 50K)</div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div></div>
+
+<script src="/demo-note.js"></script>
+<script>
+(() => {
+'use strict';
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const stage = $('#stage'), scroll = $('#scroll'), inp = $('#inp'), sendB = $('#send'), dd = $('#dd'), hint = $('#hint'), ta = $('#ta');
+let col = $('#col');
+function fit() {
+  const vv = window.visualViewport;
+  const vw = document.documentElement.clientWidth || innerWidth, vh = Math.min(innerHeight, (vv && vv.height) || innerHeight);
+  // клавиатура телефона сдвигает видимую область вниз по странице: едем за ней, иначе видно чёрный фон
+  const off = vv && vw <= 900 ? vv.offsetTop : 0, head = $('.top').offsetHeight;
+  $('.top').style.top = off + 'px';
+  const v = $('.view'); v.style.top = head + off + 'px'; v.style.height = Math.max(200, vh - head) + 'px'; v.style.bottom = 'auto';
+  const k = vw <= 900 ? 1 : Math.max(.85, Math.min(vw / 1600, (vh - head) / 860, 1));
+  stage.style.width = vw / k + 'px'; stage.style.height = (vh - head) / k + 'px'; stage.style.zoom = k;
+}
+addEventListener('resize', fit); addEventListener('load', fit); if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
+if (window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+fit(); setTimeout(fit, 300);
+
+const I = {
+  star: '<svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.2c.5 3.4 1.9 4.9 5.4 5.4-3.5.5-4.9 2-5.4 5.4-.5-3.4-1.9-4.9-5.4-5.4C6.1 6.1 7.5 4.6 8 1.2z"/><path fill="currentColor" d="M12.6 10.6c.2 1.3.8 1.9 2 2.1-1.2.2-1.8.8-2 2.1-.2-1.3-.8-1.9-2-2.1 1.200-.2 1.800-.8 2-2.100z" transform="translate(-.3 -.6) scale(.95)"/></svg>',
+  check: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l3 3 6-6.5"/></svg>',
+  ok: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#2e9e5c"/><path d="M5.2 8.2l2 2 3.6-4" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  warn: '<svg viewBox="0 0 16 16"><path d="M8 2l6.3 11H1.7L8 2z" fill="#f3b846" stroke="#f3b846" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.2v.4" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  err: '<svg viewBox="0 0 16 16"><path d="M8 2l6.3 11H1.7L8 2z" fill="#c7142d" stroke="#c7142d" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 6.5v3M8 11.2v.4" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg>',
+  alert: '<svg viewBox="0 0 20 20" fill="none" stroke="#c7142d" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 13.4v.4" stroke-linecap="round"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>',
+  up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.8 7.2L8 3l4.2 4.2"/></svg>',
+  stop: '<svg viewBox="0 0 16 16"><rect x="3.5" y="3.5" width="9" height="9" rx="2" fill="none" stroke="#fff" stroke-width="1.5"/></svg>',
+  refresh: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7.5A5 5 0 0 0 4 5.2M3 2.8v2.6h2.6M3 8.5a5 5 0 0 0 9 2.3m1 2.4v-2.6h-2.6"/></svg>',
+  ext: '<svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l5-5M4.5 3.5h4v4"/></svg>',
+  grid: '<svg viewBox="0 0 16 16" fill="#333"><rect x="1.5" y="1.5" width="3.4" height="3.4" rx=".6"/><rect x="6.3" y="1.5" width="3.4" height="3.4" rx=".6"/><rect x="11.1" y="1.5" width="3.4" height="3.4" rx=".6"/><rect x="1.5" y="6.3" width="3.4" height="3.4" rx=".6"/><rect x="6.3" y="6.3" width="3.4" height="3.4" rx=".6"/><rect x="11.1" y="6.3" width="3.4" height="3.4" rx=".6"/><rect x="1.5" y="11.1" width="3.4" height="3.4" rx=".6"/><rect x="6.3" y="11.1" width="3.4" height="3.4" rx=".6"/><rect x="11.1" y="11.1" width="3.4" height="3.4" rx=".6"/></svg>',
+  up2: '<svg viewBox="0 0 16 16" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4-4 4 4"/></svg>'
+};
+
+/* ---------- data ---------- */
+const SC = [
+  { id: 'inv', t: 'Investigate events from the last 24 hours', n: 'Investigate events, last 24 hours', d: 'Analyze events from the past day' },
+  { id: 'crit', t: 'What is critical right now?', n: 'What is critical right now?', d: 'Show the highest-priority threats and incidents' },
+  { id: 'ip', t: 'Check an IP or asset', n: 'Check an IP or asset', d: 'Analyze a given IP address or asset' },
+  { id: 'rep', t: 'Executive report', n: 'Executive report', d: 'Prepare a short report for management' },
+  { id: 'plc', t: 'PLC and controller commands', n: 'PLC and controller commands', d: 'List commands sent to controllers' },
+  { id: 'cfg', t: 'Configuration / logic changes', n: 'Configuration / logic changes', d: 'Find changes to device configuration and logic' },
+  { id: 'ids', t: 'IDS investigation, last 24 hours', n: 'IDS investigation, last 24 hours', d: 'Review intrusion detection alerts' },
+  { id: 'shift', t: 'Shift handover summary', n: 'Shift handover summary', d: 'Summarize the shift for the next team' },
+  { id: 'new', t: 'New unauthorized devices', n: 'New unauthorized devices', d: 'Find devices that appeared on the network' },
+  { id: 'cve', t: 'CVE search by attributes', n: 'CVE search by attributes', d: 'Look up vulnerabilities by vendor or product' }
+];
+const CMD = [
+  { id: 'sum', n: 'Summarize', d: 'Brief summary of the current dialog and conclusions' },
+  { id: 'clear', n: 'Clear chat', d: 'Clear the chat history and free up context' }
+];
+const SRC = '<div class="src blk"><span class="sl">Sources</span><a class="lk">Events, last 24 hours ' + I.ext + '</a></div>';
+const tbl = (cols, rows) => '<div class="tw blk"><table><thead><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+  rows.map(r => '<tr class="blk">' + r.map((c, i) => '<td>' + (i === 0 && /^Device/.test(c) ? '<a>' + c + '</a>' : c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+const P = (s, c) => '<p class="st' + (c ? ' ' + c : '') + '">' + s + '</p>';
+
+const LONGQ = 'Show me all PLC configuration changes on the packaging line over the last 24 hours, correlate them with new RDP sessions and USB device events, and flag anything that happened outside the maintenance window. Then prepare a short summary for the shift supervisor.';
+const ANS = {
+  inv: () => '<div class="acard blk">' + P('The last 24 hours were routine, except for one event worth checking') +
+    '<div class="stats"><div class="stat blk" data-n="6"><b>0</b><span>incidents</span></div><div class="stat blk" data-n="11"><b>0</b><span>devices</span></div><div class="stat c blk" data-n="1"><b>0</b><span>critical</span></div></div>' +
+    '<div class="alert blk">' + I.alert + '<div><div class="at">RDP into the PLC segment</div><div class="st">New node <b>10.20.5.37</b> (<a>Device 123</a>) connected via RDP to node <b>10.20.2.11</b> (<a>Device 321</a>)<br>The remaining events appear to originate from it</div></div></div>' +
+    P('We recommend dealing with the RDP connection first. If NIC noise gets in the way, I can set up logging for anomalous events only') + SRC + '</div>',
+  crit: () => P('<strong>What happened:</strong> Network activity of ransomware was detected on the automated workstation of a conveyor operator.') +
+    P('<strong>Details:</strong> The infection came through a USB stick. The malware is trying to spread across the internal network to other shop computers (Lateral Movement technique).') +
+    P('<strong>Risk:</strong> Full stop of the assembly line and equipment damage caused by tampered process commands.') +
+    P('<strong>What we recommend doing</strong> (Containment plan):') +
+    P('<strong>Isolate the workstation:</strong> Immediately disconnect the infected computer from the plant network (unplug the network cable).', 't') +
+    P('<strong>Block removable media:</strong> Temporarily block reading of any USB drives on all shop computers until the investigation is complete.', 't') +
+    P('<strong>Check the logs:</strong> Security administrators should check SIEM logs for similar activity in adjacent shops.') + SRC,
+  ip: q => '<div class="acard blk">' + P('<strong>' + (q.ip || '10.20.5.37') + '</strong> is <a>Device 123</a>, a workstation that appeared on the network today at 09:14.') +
+    '<div class="kv blk"><div><span>Type</span><span>Operator workstation (HMI)</span></div><div><span>MAC address</span><span>00:1B:44:11:3A:B7</span></div><div><span>Vendor</span><span>Acme Controls</span></div><div><span>Segment</span><span>PLC segment</span></div><div><span>Open ports</span><span>3389 (RDP), 502 (Modbus)</span></div><div><span>Risk</span><span class="red">High</span></div></div>' +
+    P('It opened an RDP session to <a>Device 321</a> (10.20.2.11) and has not been seen before. I recommend isolating it until the owner confirms the connection.') + SRC + '</div>',
+  rep: () => P('<strong>Executive report · last 24 hours</strong>') +
+    P('<strong>Overall status:</strong> The network is stable. One incident needs attention: an unexpected RDP session into the PLC segment.', 't') +
+    P('<strong>Numbers:</strong> 6 incidents, 11 devices involved, 1 critical.', 't') +
+    P('<strong>Impact:</strong> No process interruption so far. The affected node has been flagged for isolation.') +
+    P('<strong>Decisions needed from management:</strong> approve a maintenance window to isolate the node and confirm the owner of the new workstation.') + SRC,
+  plc: () => P('Found <strong>5 commands</strong> sent to controllers in the last 24 hours. Two of them are outside the maintenance window.') +
+    tbl(['Time', 'Controller', 'Command', 'Source', 'Result', 'Session', 'Maintenance window'], [
+      ['Today, 09:21', 'PLC-12', 'Stop CPU', '10.20.5.37', 'Success', 'RDP', '<span class="red">Outside</span>'],
+      ['Today, 09:22', 'PLC-12', 'Download program', '10.20.5.37', 'Rejected', 'RDP', '<span class="red">Outside</span>'],
+      ['Today, 06:05', 'PLC-07', 'Write tag', '10.20.2.4', 'Success', 'Engineering', 'Inside'],
+      ['Yesterday, 23:48', 'PLC-03', 'Read diagnostics', '10.20.2.4', 'Success', 'Engineering', 'Inside'],
+      ['Yesterday, 21:10', 'PLC-07', 'Start CPU', '10.20.2.4', 'Success', 'Engineering', 'Inside']]) + SRC,
+  cfg: () => P('<strong>3 configuration changes</strong> in the last 24 hours. One of them changes controller logic.') +
+    tbl(['Time', 'Device', 'Change', 'Changed by', 'Source', 'Status'], [
+      ['Today, 09:22', 'Device 321', 'Logic block updated', 'unknown', '10.20.5.37', '<span class="red">Unconfirmed</span>'],
+      ['Today, 07:40', 'Device 114', 'IP address changed', 'operator.k', '10.20.2.4', 'Confirmed'],
+      ['Yesterday, 18:02', 'Device 088', 'Firmware 4.2 → 4.3', 'service.a', '10.20.2.9', 'Confirmed']]) + SRC,
+  ids: () => P('<strong>14 IDS alerts</strong> in the last 24 hours, 11 of them are noise from one network adapter.') +
+    P('<strong>Worth a look:</strong> 3 alerts about Modbus writes from a node that was not in the network yesterday (Device 123).') +
+    P('<strong>Suggestion:</strong> mute the adapter noise and keep alerts for the PLC segment only. I can prepare the rule.') + SRC,
+  shift: () => P('<strong>Shift handover · 08:00–20:00</strong>') +
+    P('<strong>Incidents:</strong> 6 opened, 5 closed, 1 open (RDP into the PLC segment).', 't') +
+    P('<strong>Devices:</strong> 2 new devices in the PLC segment, 1 pending confirmation.', 't') +
+    P('<strong>Changes:</strong> 3 configuration changes, 1 unconfirmed logic update.') +
+    P('<strong>For the next shift:</strong> confirm the owner of Device 123, check the unconfirmed logic update on Device 321.') + SRC,
+  new: () => P('Three new devices appeared on the network. Two of them are in the PLC segment.') +
+    tbl(['Device', 'IP address', 'MAC address', 'Vendor', 'Segment', 'First seen', 'Discovered by'], [
+      ['Device 123', '10.20.5.37', '00:1B:44:11:3A:B7', 'Acme Controls', 'PLC segment', 'Today, 09:14', 'Passive scan'],
+      ['Device 124', '10.20.5.41', '00:1B:44:11:3A:C2', 'Acme Controls', 'PLC segment', 'Today, 09:20', 'Passive scan'],
+      ['Device 130', '10.20.7.9', '3C:52:82:7D:10:AE', 'Northwind Net', 'Office', 'Yesterday, 17:42', 'DHCP log'],
+      ['Device 131', '10.20.7.12', '3C:52:82:7D:10:B4', 'Northwind Net', 'Office', 'Yesterday, 17:44', 'DHCP log']]) + SRC,
+  cve: () => P('Found <strong>3 vulnerabilities</strong> for Siemens S7 controllers in your network.') +
+    tbl(['CVE', 'Product', 'Version', 'CVSS', 'Status', 'Affected devices'], [
+      ['CVE-2026-10001', 'S7-1200', '≤ 4.5', '<span class="red">9.8</span>', 'Patch available', '4'],
+      ['CVE-2026-10017', 'S7-1500', '≤ 2.9', '7.5', 'Workaround', '2'],
+      ['CVE-2026-10042', 'S7-300', 'all', '6.1', 'No fix', '1']]) + SRC,
+  risk: () => P('Four devices have the highest risk right now. The first two are connected to the RDP incident.') +
+    tbl(['Device', 'IP address', 'Risk', 'Reason'], [
+      ['Device 123', '10.20.5.37', '<span class="red">High</span>', 'New node, RDP into the PLC segment'],
+      ['Device 321', '10.20.2.11', '<span class="red">High</span>', 'Target of an unexpected RDP session'],
+      ['Device 124', '10.20.5.41', 'Medium', 'New node, no traffic yet'],
+      ['Device 088', '10.20.2.9', 'Medium', 'Outdated firmware']]) + SRC,
+  long: () => P('<strong>Result:</strong> over the last 24 hours I found <strong>7 PLC configuration changes</strong> on the packaging line. <strong>3 of them were made outside the maintenance window</strong> (22:00–23:30) and all three follow a chain of suspicious events from one new node.') +
+    '<div class="stats">' + '<div class="stat blk" data-n="7"><b>0</b><span>changes</span></div><div class="stat c blk" data-n="3"><b>0</b><span>outside window</span></div><div class="stat blk" data-n="2"><b>0</b><span>RDP sessions</span></div><div class="stat blk" data-n="4"><b>0</b><span>USB events</span></div></div>' +
+    '<div class="alert blk" style="margin:20px 0">' + I.alert + '<div><div class="at">Unconfirmed logic update on PLC-12</div><div class="st">The program was changed at 09:22 from <b>10.20.5.37</b> (<a>Device 123</a>), a node that first appeared on the network at 09:14. The change is not in any approved work order.</div></div></div>' +
+    P('<strong>Changes outside the maintenance window</strong>', 'sec2') +
+    tbl(['Time', 'Controller', 'Change', 'Changed by', 'Source', 'Linked event', 'Window'], [
+      ['Today, 09:22', 'PLC-12', 'Program download', 'unknown', '10.20.5.37', 'RDP session 09:18', '<span class="red">Outside</span>'],
+      ['Today, 09:21', 'PLC-12', 'CPU stopped', 'unknown', '10.20.5.37', 'RDP session 09:18', '<span class="red">Outside</span>'],
+      ['Yesterday, 18:40', 'PLC-07', 'Tag write: conveyor speed', 'service.a', '10.20.2.9', 'USB insert on HMI-04', '<span class="red">Outside</span>'],
+      ['Yesterday, 22:35', 'PLC-03', 'Firmware 4.2 → 4.3', 'operator.k', '10.20.2.4', 'none', 'Inside'],
+      ['Yesterday, 22:20', 'PLC-03', 'IP address changed', 'operator.k', '10.20.2.4', 'none', 'Inside'],
+      ['Yesterday, 22:05', 'PLC-07', 'Start CPU', 'operator.k', '10.20.2.4', 'none', 'Inside'],
+      ['Yesterday, 22:02', 'PLC-07', 'Stop CPU', 'operator.k', '10.20.2.4', 'none', 'Inside']]) +
+    P('<strong>How the events connect</strong>', 'sec2') +
+    '<div class="kv blk" style="margin-bottom:20px"><div><span>Yesterday, 18:38</span><span>USB drive inserted on HMI-04 (first time this serial is seen)</span></div><div><span>Yesterday, 18:40</span><span>PLC-07 tag write from service.a, outside the window</span></div><div><span>Today, 09:14</span><span>New node 10.20.5.37 appears in the PLC segment</span></div><div><span>Today, 09:18</span><span>RDP session from 10.20.5.37 to PLC-12 engineering station</span></div><div><span>Today, 09:21</span><span class="red">CPU stop and program download on PLC-12</span></div></div>' +
+    P('<strong>Risks</strong>') +
+    '<ul class="st"><li>The line can stop: PLC-12 controls the sealing station and was stopped without a work order.</li><li>The tag write on PLC-07 changes conveyor speed, which can damage packaging equipment.</li><li>The USB drive on HMI-04 can be the entry point: the same serial was not seen before.</li></ul>' +
+    P('<strong>What we recommend doing</strong>') +
+    '<ul class="st"><li><strong>Isolate Device 123</strong> from the PLC segment until the owner is confirmed.</li><li><strong>Compare the PLC-12 program</strong> with the last approved backup before restarting the line.</li><li><strong>Block removable media</strong> on HMI-04 and review the USB event.</li><li><strong>Check the PLC-07 tag value</strong> against the safe range.</li></ul>' +
+    '<div class="grey blk">' + P('<strong>Summary for the shift supervisor:</strong> 7 PLC changes in 24 hours, 3 outside the maintenance window. All three follow a new node (Device 123) that opened an RDP session to PLC-12 and stopped the CPU. Please isolate the node, restore the approved PLC-12 program and confirm the HMI-04 USB drive with its owner. The rest of the changes were planned and are inside the window.') + '</div>' +
+    '<div class="src blk srcs"><span class="sl">Sources</span><span><a class="lk">Config changes, last 24 hours ' + I.ext + '</a><a class="lk">Remote sessions ' + I.ext + '</a><a class="lk">USB events ' + I.ext + '</a></span></div>',
+  dflt: () => P('I can help with industrial network security: events, incidents, assets, reports and vulnerabilities. Pick a scenario with “/” or describe what you need in more detail.')
+};
+const TOOLS = {
+  inv: [['get_events_normalized'], ['asset_info'], ['siem_query', 'Connector timeout, data not included'], ['another_name_tool']],
+  crit: [['get_incidents'], ['get_risk_scores']],
+  ip: [['asset_info'], ['get_events_normalized']],
+  rep: [['get_incidents'], ['get_events_normalized'], ['build_report']],
+  plc: [['get_process_commands'], ['asset_info']],
+  cfg: [['get_config_changes'], ['asset_info']],
+  ids: [['get_ids_alerts'], ['asset_info']],
+  shift: [['get_incidents'], ['get_events_normalized']],
+  new: [['get_new_devices'], ['asset_info']],
+  cve: [['cve_search']],
+  risk: [['get_risk_scores'], ['asset_info']],
+  long: [['get_config_changes'], ['get_remote_sessions'], ['get_usb_events'], ['asset_info'], ['correlate_events'], ['build_summary']],
+  dflt: []
+};
+const CHIPS = {
+  inv: [['Investigate the anomaly', 'ip'], ['Highest-risk devices', 'risk']],
+  crit: [['Check the workstation', 'ip'], ['Executive report', 'rep']],
+  new: [['Check Device 123', 'ip'], ['Highest-risk devices', 'risk']],
+  long: [['Check Device 123', 'ip'], ['Executive report', 'rep']],
+  ip: [['Configuration / logic changes', 'cfg']],
+  ids: [['What is critical right now?', 'crit']]
+};
+const CHATS = [
+  ['What\'s new in 24 hours', 'inv'], ['Packaging line: changes vs RDP and USB', 'long', false, LONGQ], ['Investigate RDP into the PLC segment', 'ip'], ['Shift handover summary', 'shift'], '—Yesterday',
+  ['New unauthorized devices', 'new'], ['CVE search: Siemens S7', 'cve'], ['Executive report, November', 'rep'], ['Detection rules review', 'ids']
+];
+
+/* ---------- state ---------- */
+const S = { ids: [], ctx: 24, busy: false, tok: 0, turns: 0, chat: null, started: false, abort: false, last: null, pinned: true };
+const kfmt = p => 'Context: ' + p + '% (' + (p * .5).toFixed(p * .5 % 1 ? 1 : 0).replace(/\.0$/, '') + 'K of 50K)';
+function setCtx(p, anim) {
+  p = Math.max(0, Math.min(100, Math.round(p)));
+  const from = S.ctx; S.ctx = p;
+  const upd = v => { hint.textContent = kfmt(Math.round(v)); hint.className = 'hint' + (v >= 90 ? ' crit' : v >= 70 ? ' warn' : ''); };
+  if (!anim) return upd(p);
+  const t0 = performance.now(), dur = 900;
+  (function f(t) { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); upd(from + (p - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2200); }
+scroll.addEventListener('scroll', () => { S.pinned = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 90; });
+const stick = (smooth) => { if (S.pinned) scroll.scrollTo({ top: scroll.scrollHeight, behavior: smooth ? 'smooth' : 'auto' }); };
+
+/* ---------- nav ---------- */
+const menu = $('#menu');
+[...Array(11)].forEach((_, i) => { const m = document.createElement('div'); m.className = 'mi'; m.style.setProperty('--y', 152 + 40 * i); m.onclick = () => demoNote(); menu.appendChild(m); }); addHit(null, 58); addHit(null, 18);
+function addHit(y, b) { const h = document.createElement('div'); h.className = 'hit'; h.style.bottom = b + 'px'; h.onclick = () => demoNote(); menu.appendChild(h); }
+function renderChats(activeIdx) {
+  const c = $('#chats'); c.innerHTML = '';
+  CHATS.forEach((x, i) => {
+    const d = document.createElement('div');
+    if (typeof x === 'string') { d.className = 'yl'; d.textContent = x.slice(1); }
+    else { d.className = 'ci' + (i === activeIdx ? ' on' : '') + (x[2] ? ' new' : ''); d.textContent = x[0]; d.title = x[0]; d.onclick = () => openChat(i); }
+    c.appendChild(d);
+  });
+}
+$('#search').onclick = () => demoNote();
+$('#goMon').onclick = () => demoNote();
+
+/* ---------- views ---------- */
+function newCol(cls) { inp.placeholder = cls === 'empty' ? "What's the system status?" : 'Describe the task or press "/" for scenarios and commands'; const c = document.createElement('div'); c.className = 'col ' + (cls || ''); scroll.replaceChildren(c); col = c; scroll.scrollTop = 0; S.pinned = true; return c; }
+let showAll = false;
+function renderEmpty() {
+  closeDD(); const c = newCol('empty'); S.started = false; S.chat = null; S.turns = 0; $('#nc').classList.remove('show');
+  const n = showAll ? 10 : 4;
+  c.innerHTML = '<div class="hello"><div class="hd"><h2>How can I help with industrial security?</h2><p>Pick a scenario or describe the task in your own words</p></div><div class="cards" id="cards"></div><button class="abtn" id="allbtn" type="button"></button></div>';
+  const cards = c.querySelector('#cards');
+  SC.slice(0, n).forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sc' + (i >= 4 ? ' more' : ''); if (i >= 4) b.style.animationDelay = (i - 4) * 50 + 'ms'; b.innerHTML = '<i style="background-image:url(app/ic' + (i + 1) + '.png)"></i><span>' + s.t + '</span>'; b.onclick = () => send(s.t, s.id); cards.appendChild(b); });
+  const ab = c.querySelector('#allbtn'); ab.innerHTML = I.grid + '<span>' + (showAll ? 'Show less' : 'All scenarios') + '</span>' + (showAll ? I.up2 : I.chev);
+  ab.onclick = () => { showAll = !showAll; const keep = inp.value; renderEmpty(); inp.value = keep; };
+  renderChats(-1);
+}
+function resetAll() { S.tok++; S.busy = false; setBtn(); setCtx(24); showAll = false; CHATS.splice(0, CHATS.length, ...[['What\'s new in 24 hours', 'inv'], ['Packaging line: changes vs RDP and USB', 'long', false, LONGQ], ['Investigate RDP into the PLC segment', 'ip'], ['Shift handover summary', 'shift'], '—Yesterday', ['New unauthorized devices', 'new'], ['CVE search: Siemens S7', 'cve'], ['Executive report, November', 'rep'], ['Detection rules review', 'ids']]); renderEmpty(); $('#etoast').classList.remove('show'); inp.value = ''; setBtn(); }
+$('#newChat').onclick = () => { S.tok++; S.busy = false; setBtn(); setCtx(0, true); renderEmpty(); };
+$('#reset').onclick = resetAll;
+
+function openChat(i) {
+  S.tok++; S.busy = false; setBtn(); closeDD();
+  const [title, id, , full] = CHATS[i]; const c = newCol(); S.started = true; S.chat = i; S.turns = 1; $('#nc').classList.remove('show');
+  const FULL = { 'What\'s new in 24 hours': 'What\'s new in 24 hours?', 'Executive report, November': 'Executive report', 'CVE search: Siemens S7': 'CVE search by attributes', 'Detection rules review': 'IDS investigation, last 24 hours' };
+  const t = mkTurn(full || FULL[title] || title);
+  c.appendChild(t.el);
+  const h = header(t.am, 'Data received'); const tools = TOOLS[id] || [];
+  const lb = h.ah.querySelector('.lb'), ic = h.ah.querySelector('.ic'); lb.classList.remove('shimmer'); ic.classList.remove('pulse'); ic.innerHTML = I.check; h.ah.querySelector('.hl').style.color = '';
+  h.steps.innerHTML = tools.map(([n, err]) => '<div class="step"><span class="si">' + (err ? I.err : I.ok) + '</span><span>' + n + '</span>' + (err ? '<span class="er">' + err + '</span>' : '') + '</div>').join('');
+  const fails = tools.filter(x => x[1]).length, hr = h.ah.querySelector('.hr');
+  hr.style.visibility = 'visible'; hr.innerHTML = (fails ? I.warn + '<span>' + fails + ' failure</span>' : '') + I.chev;
+  h.cp.classList.add('closed'); h.ah.classList.remove('open');
+  hr.onclick = () => { const closed = h.cp.classList.toggle('closed'); h.ah.classList.toggle('open', !closed); };
+  h.box.className = 'ans'; h.box.innerHTML = (ANS[id] || ANS.dflt)({});
+  if (!tools.length) { h.ah.remove(); h.cp.remove(); }
+  fixHtml(t.am); renderChats(i); setCtx(20 + i * 3); S.pinned = false; scroll.scrollTop = 0;
+}
+
+/* ---------- turn construction ---------- */
+function mkTurn(text) {
+  const el = document.createElement('div'); el.className = 'turn';
+  const ub = document.createElement('div'); ub.className = 'ub'; ub.textContent = text;
+  const am = document.createElement('div'); am.className = 'am';
+  el.append(ub, am); return { el, ub, am };
+}
+function fixHtml(root) {
+  root.querySelectorAll('[data-n]').forEach(e => e.firstElementChild.textContent = e.dataset.n);
+  root.querySelectorAll('.pre').forEach(e => e.classList.remove('pre'));
+}
+function wrapWords(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement.closest('.st') && n.textContent.trim()) ? 1 : 2 });
+  const arr = []; while (w.nextNode()) arr.push(w.currentNode);
+  arr.forEach(n => { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.appendChild(document.createTextNode(p)); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; f.appendChild(s); } }); n.replaceWith(f); });
+}
+function countUp(e) { const to = +e.dataset.n, b = e.querySelector('b'), t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 650); b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0); }
+async function reveal(root, tok) {
+  wrapWords(root); root.classList.add('pre');
+  const units = [...root.querySelectorAll('.w,.blk')];
+  for (const u of units) {
+    if (tok !== S.tok) { fixHtml(root); return false; }
+    u.classList.add('on'); if (u.dataset.n) countUp(u); stick();
+    await sleep(u.classList.contains('blk') ? (u.tagName === 'TR' ? 70 : 170) : 16);
+  }
+  await sleep(380); root.classList.remove('pre'); return true;
+}
+
+/* ---------- send / run ---------- */
+const IP = /\b\d{1,3}(?:\.\d{1,3}){3}\b/;
+function route(t) {
+  const s = t.toLowerCase();
+  if (s.length > 140 || /correlate|maintenance window/.test(s)) return 'long';
+  if (/audit log|disable .*log|without leaving|bypass|erase (the )?trace/.test(s)) return 'decl';
+  if (IP.test(s) || /\bdevice \d+|asset|check (an )?ip/.test(s)) return 'ip';
+  if (/critical|urgent|right now/.test(s)) return 'crit';
+  if (/report|executive|management/.test(s)) return 'rep';
+  if (/plc|controller|command/.test(s)) return 'plc';
+  if (/config|logic|firmware/.test(s)) return 'cfg';
+  if (/\bids\b|intrusion/.test(s)) return 'ids';
+  if (/shift|handover/.test(s)) return 'shift';
+  if (/unauthori|new device|unknown device|new node/.test(s)) return 'new';
+  if (/cve|vulnerab|siemens|\bs7\b/.test(s)) return 'cve';
+  if (/risk/.test(s)) return 'risk';
+  if (/event|24|investigat|happen|rdp|anomal|new\b|status|incident/.test(s)) return 'inv';
+  return 'dflt';
+}
+function setBtn() {
+  const has = inp.value.trim().length > 0;
+  sendB.className = 'send' + (S.busy ? ' stop' : has ? ' on' : '');
+  sendB.innerHTML = S.busy ? I.stop : I.up;
+  sendB.style.color = (has || S.busy) ? '#fff' : '#333';
+  if (!has && !S.busy) sendB.firstChild.style.opacity = '.4';
+}
+function ensureStarted(text) {
+  if (!S.started) {
+    const c = newCol(); S.started = true; S.turns = 0;
+    const bare = x => x.replace(/\?$/, '');
+    const dup = CHATS.findIndex(x => Array.isArray(x) && bare(x[0]) === bare(text)); if (dup > -1) CHATS.splice(dup, 1);
+    CHATS.unshift([text.length > 34 ? text.slice(0, 33) + '…' : text, 'dflt', true, text]); S.chat = 0; renderChats(0);
+    return c;
+  }
+  const emp = col.querySelector('.turn'); return col;
+}
+async function send(text, forced) {
+  text = text.trim(); if (!text || S.busy) return;
+  closeDD(); inp.value = ''; setBtn(); $('#nc').classList.remove('show');
+  const id = forced || route(text);
+  const wasNew = !S.started;
+  ensureStarted(text); if (wasNew) CHATS[0][1] = id;
+  if (/^\/?(summarize|condense)/i.test(text)) return cmd('sum');
+  const tk = ++S.tok; S.busy = true; setBtn(); S.last = { text, id }; S.ids.push(id);
+  const t = mkTurn(text); col.appendChild(t.el); stick(true);
+  const q = { ip: (text.match(IP) || [])[0] };
+  try { await runTurn(t, id, q, tk); } finally { if (tk === S.tok) { S.busy = false; setBtn(); inp.focus(); } }
+}
+function header(am, label, withTimer) {
+  am.innerHTML = '<div class="ah open"><div class="hl"><span class="ic pulse">' + I.star + '</span><span class="lb shimmer">' + label + '</span>' + (withTimer ? '<span class="tm">0:00</span>' : '') + '</div><button class="hr" type="button" style="visibility:hidden"></button></div>' +
+    '<div class="cp"><div><div class="steps"></div></div></div><div class="ansbox"></div>';
+  return { ah: am.querySelector('.ah'), cp: am.querySelector('.cp'), steps: am.querySelector('.steps'), box: am.querySelector('.ansbox') };
+}
+async function runTurn(t, id, q, tk) {
+  const am = t.am; const tools = TOOLS[id] || [];
+  const h = header(am, id === 'decl' ? 'Checking the request..' : 'Analyzing..', true);
+  const tm = am.querySelector('.tm'), t0 = Date.now();
+  const timer = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }, 250);
+  const live = () => tk === S.tok;
+  let fails = 0;
+  try {
+    await sleep(500); if (!live()) return stopped(h, timer);
+    if (id === 'decl') { await sleep(900); if (!live()) return stopped(h, timer); clearInterval(timer); am.innerHTML = '<div class="ans" style="padding-top:0"><p class="st"><strong>I can’t answer this request</strong></p><p class="st">The request did not pass the acceptable-use check. Try rephrasing it.</p></div>'; await reveal(am, tk); setCtx(S.ctx + 2, true); return; }
+    for (const [name, err] of tools) {
+      const row = document.createElement('div'); row.className = 'step'; row.innerHTML = '<span class="si"><span class="sp"></span></span><span>' + name + '</span>'; h.steps.appendChild(row); stick();
+      await sleep(650 + Math.random() * 450); if (!live()) return stopped(h, timer);
+      const si = row.querySelector('.si');
+      if (err) { fails++; si.innerHTML = I.err; row.insertAdjacentHTML('beforeend', '<span class="er">' + err + '</span>'); } else si.innerHTML = I.ok;
+    }
+    clearInterval(timer);
+    await sleep(350);
+    // finish header
+    const lb = h.ah.querySelector('.lb'), ic = h.ah.querySelector('.ic'); lb.classList.remove('shimmer'); ic.classList.remove('pulse'); ic.innerHTML = I.check; tm.remove(); lb.textContent = 'Data received'; h.ah.querySelector('.hl').style.color = '';
+    const hr = h.ah.querySelector('.hr'); hr.style.visibility = tools.length ? 'visible' : 'hidden';
+    hr.innerHTML = (fails ? I.warn + '<span>' + fails + ' failure' + (fails > 1 ? 's' : '') + '</span>' : '') + I.chev;
+    hr.onclick = () => { const closed = h.cp.classList.toggle('closed'); h.ah.classList.toggle('open', !closed); };
+    h.ah.classList.add('open');
+    if (tools.length) { await sleep(450); h.cp.classList.add('closed'); h.ah.classList.remove('open'); await sleep(380); }
+    else { h.ah.remove(); h.cp.remove(); }
+    // answer
+    const box = h.box; box.className = 'ans'; if (!tools.length) box.style.paddingTop = '0'; box.innerHTML = ANS[id](q);
+    if (tools.length && /^<div class="acard/.test(box.innerHTML)) box.style.paddingTop = '0';
+    if (!await reveal(box, tk)) return;
+    const ch = CHIPS[id]; if (ch) { const w = document.createElement('div'); w.className = 'chips'; ch.forEach(([lbl, to]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip blk'; b.textContent = lbl; b.onclick = () => { w.querySelectorAll('.chip').forEach(x => x.disabled = true); send(lbl, to); }; w.appendChild(b); }); box.appendChild(w); w.classList.add('pre'); await sleep(60); w.querySelectorAll('.chip').forEach(c => c.classList.add('on')); stick(true); }
+    setCtx(S.ctx + 5 + Math.floor(Math.random() * 5), true); S.turns++;
+  } finally { clearInterval(timer); }
+}
+function stopped(h, timer) {
+  clearInterval(timer);
+  const lb = h.ah.querySelector('.lb'), ic = h.ah.querySelector('.ic'); lb.classList.remove('shimmer'); ic.classList.remove('pulse'); ic.innerHTML = I.check; lb.textContent = 'Stopped'; const tm = h.ah.querySelector('.tm'); if (tm) tm.remove();
+  h.steps.querySelectorAll('.sp').forEach(s => s.parentElement.innerHTML = '');
+}
+
+const FACTS = {
+  inv: 'an unexpected RDP session from a new node (10.20.5.37) into the PLC segment, 6 incidents, 11 devices, 1 critical',
+  crit: 'ransomware activity on a conveyor operator workstation, spreading via USB and Lateral Movement',
+  ip: 'Device 123 (10.20.5.37) is new on the network, opens RDP and Modbus, risk is high',
+  rep: 'an executive report was prepared, the network is stable apart from one incident',
+  plc: '5 commands sent to controllers, 2 of them outside the maintenance window',
+  cfg: '3 configuration changes, 1 unconfirmed logic update on Device 321',
+  ids: '14 IDS alerts, 11 of them adapter noise, 3 Modbus writes from Device 123',
+  shift: 'shift handover prepared, 1 incident left open',
+  new: '3 new devices on the network, 2 of them in the PLC segment',
+  cve: '3 vulnerabilities for Siemens S7 controllers, 1 critical (CVSS 9.8)',
+  risk: 'highest-risk devices are Device 123 and Device 321',
+  long: '7 PLC changes in 24 hours, 3 outside the maintenance window, all linked to Device 123 and a USB drive on HMI-04',
+  dflt: 'general questions about the platform'
+};
+function summaryText() {
+  const ids = [...new Set(S.ids)].filter(Boolean).slice(-4);
+  const f = ids.map(i => FACTS[i]).filter(Boolean);
+  return 'Established: ' + (f.length ? f.join('; ') : 'no findings yet') + '. Decided: isolate Device 123 until its owner confirms the connection. Open: owner of Device 123, the unconfirmed logic update, one unavailable SIEM source. In context: 24-hour event export.';
+}
+/* ---------- system commands ---------- */
+async function cmd(id) {
+  closeDD(); inp.value = ''; setBtn();
+  if (!S.started) { toast(id === 'clear' ? 'The chat is already empty' : 'Nothing to ' + (id === 'sum' ? 'summarize' : 'show') + ' yet. Ask something first'); return; }
+  if (S.busy) return;
+  if (id === 'clear') {
+    col.style.transition = 'opacity .35s'; col.style.opacity = '0'; await sleep(380); setCtx(0, true); S.tok++; renderEmpty(); return;
+  }
+  if (id === 'sum') {
+    if (S.turns < 1) { toast('Nothing to summarize yet. Ask something first'); return; }
+    const tk = ++S.tok; S.busy = true; setBtn();
+    // wrap history
+    const old = [...col.children].filter(e => e.classList.contains('turn') || e.classList.contains('sumturn'));
+    const hist = document.createElement('div'); hist.className = 'hist'; const hin = document.createElement('div'); hist.appendChild(hin);
+    col.insertBefore(hist, old[0] || null); old.forEach(e => hin.appendChild(e));
+    const t = mkTurn('Condense content'); col.appendChild(t.el); t.el.classList.add('sumturn'); stick(true);
+    const am = t.am; am.innerHTML = '<div class="ah"><div class="hl" style="gap:6px"><span class="ic spin" style="display:inline-flex;width:16px;height:16px">' + I.refresh + '</span><span class="lb shimmer">Condensing content, writing a summary</span></div></div><div class="ansbox"></div>';
+    hin.classList.add('sweep'); hist.classList.add('dim');
+    const from = S.ctx, to = Math.max(8, Math.round(from * .32));
+    await sleep(2300); if (tk !== S.tok) return;
+    hin.classList.remove('sweep');
+    am.innerHTML = '<div class="ah open norotate cl" id="sumh"><div class="hl">' + I.check + '<span>Content condensed</span></div><button class="hr" type="button">' + I.chev + '</button></div><div class="ansbox ans"></div>';
+    const box = am.querySelector('.ansbox'); box.innerHTML = '<p class="st">' + summaryText() + '</p>';
+    setCtx(to, true);
+    await reveal(box, tk); await sleep(500);
+    hist.classList.remove('dim'); hist.classList.add('closed'); const ah = am.querySelector('.ah'); ah.classList.add('cl'); ah.classList.remove('open');
+    const hr = ah.querySelector('.hr'); hr.onclick = () => { const c = hist.classList.toggle('closed'); ah.classList.toggle('cl', c); ah.classList.toggle('open', !c); if (!c) hist.style.opacity = '.55'; else hist.style.opacity = ''; };
+    ah.classList.remove('norotate'); ah.classList.add('cl');
+    S.turns = 1; S.busy = false; setBtn(); inp.focus(); stick(true);
+  }
+}
+
+/* ---------- state demos ---------- */
+async function demoState(k) {
+  if (!k) return; $('#states').value = '';
+  if (k === 'long') { S.tok++; S.busy = false; setBtn(); closeDD(); $('#nc').classList.remove('show'); return send(LONGQ, 'long'); }
+  S.tok++; S.busy = false; setBtn(); closeDD();
+  if (k === 'cfg') { $('#nc').classList.add('show'); return; }
+  $('#nc').classList.remove('show');
+  S.started = false; const text = k === 'decl' ? 'How do I disable the audit log without leaving a trace?' : 'What\'s new in 24 hours?';
+  ensureStarted(text); const tk = ++S.tok; const t = mkTurn(text); col.appendChild(t.el); S.busy = true; setBtn();
+  try {
+    if (k === 'decl') return await runTurn(t, 'decl', {}, tk);
+    if (k === 'data') {
+      const h = header(t.am, 'Analyzing..', true); const tm = t.am.querySelector('.tm'); const t0 = Date.now(); const iv = setInterval(() => tm.textContent = '0:0' + Math.floor((Date.now() - t0) / 1000), 300);
+      for (const [n, er] of [['get_events_normalized'], ['asset_info'], ['siem_query', 'Connector timeout, data not included']]) { const r = document.createElement('div'); r.className = 'step'; r.innerHTML = '<span class="si"><span class="sp"></span></span><span>' + n + '</span>'; h.steps.appendChild(r); await sleep(800); if (tk !== S.tok) return clearInterval(iv); r.querySelector('.si').innerHTML = er ? I.err : I.ok; if (er) r.insertAdjacentHTML('beforeend', '<span class="er">' + er + '</span>'); }
+      clearInterval(iv); const lb = h.ah.querySelector('.lb'), ic = h.ah.querySelector('.ic'); lb.classList.remove('shimmer'); ic.classList.remove('pulse'); ic.innerHTML = I.err; tm.remove(); lb.textContent = 'Data not received';
+      const hr = h.ah.querySelector('.hr'); hr.style.visibility = 'visible'; hr.innerHTML = I.warn + '<span>1 failure</span>' + I.chev; hr.onclick = () => { const c = h.cp.classList.toggle('closed'); h.ah.classList.toggle('open', !c); };
+      h.box.className = 'ans'; h.box.innerHTML = '<p class="st">Failed to get data: the server returned an error. Try again in a couple of minutes.</p>'; await reveal(h.box, tk); return;
+    }
+    await sleep(700); if (tk !== S.tok) return;
+    const E = { auth: ['LLM authorization error', 'The model rejected the request: the key or credentials are invalid.'], internal: ['Internal error', 'Failed to process the request. Try again.'], plat: ['Could not get data from the platform', 'The product did not respond. The answer below may be incomplete.'] };
+    if (E[k]) { t.am.innerHTML = '<div class="eplate">' + I.alert + '<div><div class="at">' + E[k][0] + '</div><div class="ad">' + E[k][1] + '</div></div></div>' + (k === 'internal' ? '<div class="btnline"><button class="pill" id="retry" type="button">Retry request</button></div>' : ''); stick(true);
+      const rb = t.am.querySelector('#retry'); if (rb) rb.onclick = () => { S.busy = false; send('What\'s new in 24 hours?', 'inv'); }; }
+    if (k === 'toast') { const h = header(t.am, 'Analyzing..'); h.ah.remove(); h.cp.remove(); h.box.className = 'ans'; h.box.style.paddingTop = '0'; h.box.innerHTML = ANS.crit(); await reveal(h.box, tk); showEToast('Request failed. Try again.'); }
+  } finally { if (tk === S.tok) { S.busy = false; setBtn(); } }
+}
+function showEToast(m) { $('#etx').textContent = m; const e = $('#etoast'); e.classList.add('show'); clearTimeout(e._h); e._h = setTimeout(() => e.classList.remove('show'), 5200); }
+$('#ex').onclick = () => $('#etoast').classList.remove('show'); $('#eact').onclick = () => { $('#etoast').classList.remove('show'); send('What\'s new in 24 hours?', 'inv'); };
+$('#states').onchange = e => demoState(e.target.value);
+
+/* ---------- dropdown ---------- */
+let ddItems = [], ddIdx = 0;
+function renderDD() {
+  const v = inp.value; if (!v.startsWith('/')) return closeDD();
+  const q = v.slice(1).toLowerCase().trim();
+  const m = x => !q || x.n.toLowerCase().includes(q) || x.d.toLowerCase().includes(q);
+  const cmds = CMD.filter(m), scs = SC.filter(m);
+  ddItems = [...cmds.map(x => ({ ...x, k: 'c' })), ...scs.map(x => ({ ...x, k: 's' }))];
+  let h = '';
+  if (cmds.length) h += '<div class="sec">System commands</div>' + cmds.map(x => '<div class="it" data-i="' + ddItems.findIndex(y => y.id === x.id && y.k === 'c') + '"><span>' + x.n + '</span><span class="d">' + x.d + '</span></div>').join('');
+  if (cmds.length && scs.length) h += '<hr>';
+  if (scs.length) h += '<div class="sec">Scenarios</div>' + scs.map(x => '<div class="it" data-i="' + ddItems.findIndex(y => y.id === x.id && y.k === 's') + '"><span>' + x.n + '</span><span class="d">' + x.d + '</span></div>').join('');
+  if (!ddItems.length) h = '<div class="none">Nothing found. Press Enter to send as a message</div>';
+  dd.innerHTML = h; dd.classList.add('show'); ddIdx = Math.min(ddIdx, Math.max(0, ddItems.length - 1)); markDD();
+  dd.querySelectorAll('.it').forEach(e => { e.onmouseenter = () => { ddIdx = +e.dataset.i; markDD(true); }; e.onmousedown = ev => { ev.preventDefault(); pick(+e.dataset.i); }; });
+}
+function markDD(keep) { dd.querySelectorAll('.it').forEach(e => e.classList.toggle('a', +e.dataset.i === ddIdx)); const a = dd.querySelector('.it.a'); if (a && !keep) a.scrollIntoView({ block: 'nearest' }); }
+function closeDD() { dd.classList.remove('show'); ddIdx = 0; }
+function pick(i) { const x = ddItems[i]; if (!x) return; if (x.k === 'c') { x.id === 'sum' ? sumSend() : cmd(x.id); } else send(x.t || x.n, x.id); }
+async function sumSend() { closeDD(); inp.value = ''; setBtn(); if (!S.started) return toast('Nothing to summarize yet. Ask something first'); cmd('sum'); }
+
+/* ---------- input ---------- */
+inp.addEventListener('input', () => { setBtn(); if (inp.value.startsWith('/')) { ddIdx = 0; renderDD(); } else closeDD(); });
+inp.addEventListener('focus', () => ta.classList.add('f')); inp.addEventListener('blur', () => { ta.classList.remove('f'); setTimeout(() => { if (document.activeElement !== inp) closeDD(); }, 120); });
+inp.addEventListener('keydown', e => {
+  if (dd.classList.contains('show')) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); ddIdx = (ddIdx + 1) % Math.max(1, ddItems.length); markDD(); return; }
+    if (e.key === 'ArrowUp') { e.preventDefault(); ddIdx = (ddIdx - 1 + ddItems.length) % Math.max(1, ddItems.length); markDD(); return; }
+    if ((e.key === 'Enter' || e.key === 'Tab') && ddItems.length) { e.preventDefault(); pick(ddIdx); return; }
+    if (e.key === 'Escape') { e.preventDefault(); closeDD(); return; }
+  }
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (S.busy) return; send(inp.value); }
+});
+sendB.onclick = () => { if (S.busy) { S.tok++; S.busy = false; setBtn(); return; } send(inp.value); };
+document.addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== inp && !e.metaKey && !e.ctrlKey) { e.preventDefault(); inp.focus(); inp.value = '/'; inp.dispatchEvent(new Event('input')); } });
+
+setCtx(24); resetAll(); setBtn();
+window.__demo = { send, cmd, S };
+})();
+</script>
+</body>
+</html>
