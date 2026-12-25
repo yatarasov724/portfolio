@@ -8,27 +8,57 @@
 <meta property="og:title" content="Ярослав Тарасов — продуктовый дизайнер">
 <meta property="og:description" content="Продуктовый дизайнер, 5+ лет в сложных B2B-продуктах: промышленная кибербезопасность, агротех, финтех.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:,">
-  <script type="module" crossorigin src="/assets/index-c-UBV7-5.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CCajaQjx.css">
+<meta property="og:url" content="https://yaroslavtarasov.com/">
+<meta property="og:image" content="https://yaroslavtarasov.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="/assets/index-Cq8_HqWQ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DjsCYg0p.css">
 </head>
 <body class="sb">
-<div class="track">
-  <section class="view">
-    <canvas></canvas>
+<canvas class="room" aria-hidden="true"></canvas>
+<canvas class="net"></canvas>
+<div class="pages">
+  <section class="slide hero">
+    <div class="intro">
+      <p class="role"><span class="who">Ярослав Тарасов, </span>продуктовый дизайнер</p>
+      <h1>Проектирую интерфейсы, которым доверяют эксперты</h1>
+      <p class="lead">5+ лет в сложных B2B-продуктах: промышленная кибербезопасность, агротех, финтех.</p>
+    </div>
+  </section>
+  <section class="slide work" data-room="aegis">
+    <div class="info">
+      <h2>Aegis AI</h2>
+      <p class="meta"><time>2026</time> · продуктовый дизайнер</p>
+      <p>AI-ассистент для разбора событий в сети завода.</p>
+      <a class="go" href="#aegis" data-open="aegis">открыть кейс →</a>
+    </div>
+  </section>
+  <section class="slide work" data-room="agro">
+    <div class="info">
+      <h2>Агроплатформа</h2>
+      <p class="meta"><time>2023–2025</time> · единственный продуктовый дизайнер</p>
+      <p>Из прототипа разработчиков в цельный продукт для агронома.</p>
+      <a class="go" href="#agro" data-open="agro">открыть кейс →</a>
+    </div>
+  </section>
+  <section class="slide work" data-room="pet">
+    <div class="info">
+      <h2>Пет-проекты</h2>
+      <p>Делал для себя: закрывал свои боли и пробовал новое.</p>
+      <a class="go" href="#pet" data-open="pet">открыть список →</a>
+    </div>
+  </section>
+</div>
+<div class="still" aria-hidden="true"></div>
+<div class="view">
     <div class="shade"></div>
-    <div class="edge"></div>
     <header>
-      <a class="name" href="/">Ярослав Тарасов</a>
+      <a class="name" href="/" aria-label="Ярослав Тарасов, наверх"><span class="full">Ярослав Тарасов</span><span class="mono">ЯТ</span></a>
       <nav><a class="only-wide" href="#cases" data-go="cases">Кейсы</a><a href="#about" data-open="notebook">Обо мне</a><a href="#resume" data-open="resume">Резюме</a><a class="pill" href="https://t.me/yatarasov">Telegram</a></nav>
     </header>
-    <div class="intro">
-      <p class="role">Ярослав Тарасов, продуктовый дизайнер</p>
-      <h1>Проектирую интерфейсы, которым доверяют эксперты</h1>
-    </div>
-    <a class="tag" data-box="agro" href="#agro" data-open="agro"><b>Агроплатформа</b><time>2023–2025</time><span>открыть кейс →</span></a>
-    <a class="tag" data-box="aegis" href="#aegis" data-open="aegis"><b>Aegis AI</b><time>2026</time><span>открыть кейс →</span></a>
-    <a class="tag" data-box="pet" href="#pet" data-open="pet"><b>Пет-проекты</b><span>открыть список →</span></a>
     <article class="case" data-case="aegis" tabindex="-1" aria-labelledby="case-h">
       <div class="col">
         <button type="button" class="back">← к кейсам</button>
@@ -37,20 +67,22 @@
           <h2 id="case-h">Aegis AI</h2>
           <p class="lede">Чат-ассистент для аналитиков безопасности. Ему задают вопрос о том, что происходит в сети завода, и он отвечает по данным системы.</p>
           <dl>
+            <div><dt>Задача</dt><dd>Ускорить разбор событий и сделать так, чтобы ответам можно было верить</dd></div>
             <div><dt>Роль</dt><dd>Продуктовый дизайнер. Делал весь интерфейс: подсказки, ответы, ошибки и состояния</dd></div>
-            <div><dt>Контекст</dt><dd>B2B · промышленная кибербезопасность</dd></div>
+            <div><dt>Итог</dt><dd>MVP за 3 месяца, релиз в декабре 2026 года</dd></div>
+            <div><dt>Контекст</dt><dd>B2B · промышленная кибербезопасность · 2026</dd></div>
             <div><dt>Команда</dt><dd>Продакт, системный аналитик, архитекторы, ML-разработчик, тестировщики</dd></div>
+            <div><dt>Прототип</dt><dd><a class="inline" href="/prototype/index.html" target="_blank" rel="noopener">Открыть интерактивный прототип ↗</a></dd></div>
           </dl>
           <p class="note">Из-за NDA я перерисовал интерфейс и заменил данные: завод, события и устройства выдуманные.</p>
         </section>
         <section id="summary" data-scene="0">
           <p class="kicker">Контекст и роль</p>
-          <h2>Нужно было ускорить разбор событий и сделать так, чтобы ответам можно было верить.</h2>
-          <p>Есть система, которая защищает сеть завода. Она собирает данные о контроллерах станков, компьютерах операторов и соединениях между ними. Данных очень много, и искать в них вручную долго.</p>
+          <h2>Данных о сети завода очень много, и искать в них вручную долго.</h2>
+          <p>Есть система, которая защищает сеть завода. Она собирает данные о контроллерах станков, компьютерах операторов и соединениях между ними.</p>
           <p>Ассистент берёт эти данные и отвечает на вопросы по ним. Сам он ничего не создаёт.</p>
-          <p>Интерфейс я делал один. Сначала нарисовал все функции, какие хотелось бы видеть, потом вместе с командой оставил то, что можно выпустить за три месяца.</p>
-          <ul class="nums"><li><b>3</b>месяца от идеи до релиза</li><li><b>4</b>основных сценария</li><li><b>13</b>функций в первой версии</li></ul>
-          <figure><button type="button" data-zoom><img src="/img/case/04-text-answer.png" alt="Ответ ассистента: что случилось, подробности, риск и что делать" width="1920" height="1080" loading="lazy"></button><figcaption>Вопрос и ответ: что случилось, подробности, риск и что делать.</figcaption></figure>
+          <p>У инженера был прототип ассистента, за три месяца я превратил его в MVP. Интерфейс я делал один.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/c2-widgets.png" alt="Ответ ассистента: три счётчика, карточка критичного события и ссылки на устройства" width="1920" height="1080" loading="lazy"></button><figcaption>Три счётчика, карточка критичного события, ссылки на устройства и источник под ответом.</figcaption></figure>
         </section>
         <section id="task" data-scene="1">
           <p class="kicker">Задача</p>
@@ -67,25 +99,22 @@
         <section id="trust" data-scene="3">
           <p class="kicker">Решение 2 · Доверие к ответам</p>
           <h2>Ответ должно быть легко проверить.</h2>
-          <div class="cards"><div><h3>Видно, что делает агент</h3><p>Пока ассистент готовит ответ, пользователь видит, какие инструменты он использует.</p></div><div><h3>Ссылки на источники</h3><p>По клику на цифру, событие или устройство открываются исходные данные. Я это спроектировал, но в первый релиз функция не вошла.</p></div><div><h3>Ошибки простым языком</h3><p>Сообщение говорит, что случилось и что делать дальше, без технических терминов.</p></div></div>
-          <h3>Шаги агента</h3>
+          <h3>Видно, откуда взят ответ</h3>
+          <p>Под ответом есть ссылка на источник, а устройства в тексте названы ссылками.</p>
+          <h3>Видно, что делает агент</h3>
+          <p>Пока ассистент готовит ответ, пользователь видит, какие инструменты он использует и какой не ответил.</p>
           <figure><button type="button" data-zoom><img src="/img/case/03-loading-tools.png" alt="Список инструментов под надписью Analyzing, один не ответил" width="1920" height="1080" loading="lazy"></button><figcaption>Список под «Analyzing..»: какие инструменты работают и какой не ответил (красная строка).</figcaption></figure>
-          <h3>Источники и ссылки · заложено в дизайне</h3>
-          <figure><button type="button" data-zoom><img src="/img/case/c2-widgets.png" alt="Три счётчика, карточка события и ссылки на устройства" width="1920" height="1080" loading="lazy"></button><figcaption>Три счётчика, карточка критичного события и ссылки на устройства прямо в тексте.</figcaption></figure>
-          <h3>Ошибки и контекст</h3>
+          <h3>Ошибки простым языком</h3>
+          <p>Сообщение говорит, что случилось и что делать дальше, без технических терминов.</p>
           <figure><button type="button" data-zoom><img src="/img/case/06-agent-error.png" alt="Сообщение об ошибке с кнопкой повторить" width="1920" height="1080" loading="lazy"></button><figcaption>Модель не ответила вовремя: что случилось, что данные сохранены, и кнопка «Retry request».</figcaption></figure>
+          <h3>Видно, сколько памяти чата занято</h3>
           <figure><button type="button" data-zoom><img src="/img/case/07-context-fill.png" alt="Индикатор заполнения памяти чата под полем ввода" width="1920" height="1080" loading="lazy"></button><figcaption>Строка под полем ввода «Context: 52%» показывает, сколько памяти чата занято.</figcaption></figure>
-        </section>
-        <section id="scope" data-scene="4">
-          <p class="kicker">Компромиссы</p>
-          <h2>За три месяца всё не успеть, поэтому часть функций мы отложили.</h2>
-          <p>Я показал команде полный вариант, а продакт, системный аналитик, архитекторы и ML-разработчик помогли оценить, что успеем. Оставляли в первую очередь то, что помогает доверять ответу.</p>
-          <div class="cards"><div><h3>Вошло</h3><p>Вход по «/» со сценариями, шаги агента, ошибки простым языком, индикатор контекста.</p></div><div><h3>Отложено</h3><p>Ссылки на источники в ответах, виджеты и графики, управление чатами. Макеты для этого уже готовы.</p></div></div>
         </section>
         <section id="result" data-scene="5">
           <p class="kicker">Результат</p>
-          <h2>Первую версию выпустили в декабре 2026 года.</h2>
-          <div class="cards"><div><h3>Что вышло</h3><p>Ассистент с четырьмя основными сценариями и тринадцатью функциями. Сделали за три месяца.</p></div><div><h3>Дальше</h3><p>Вернуть ссылки на источники, добавить в ответы виджеты и графики, сделать управление чатами.</p></div></div>
+          <h2>Ассистента выпустили в декабре 2026 года.</h2>
+          <h3>Объём работы</h3>
+          <ul class="nums"><li><b>3</b>месяца на MVP</li><li><b>4</b>основных сценария</li><li><b>13</b>функций</li></ul>
         </section>
         <section data-scene="5">
           <p class="kicker">Прототип</p>
@@ -98,9 +127,8 @@
     <nav class="toc" data-for="aegis" aria-label="Содержание">
       <a href="#summary">Контекст и роль</a><i></i>
       <a href="#task">Задача</a><i></i>
-      <a href="#entry">Решение 1</a><i></i>
-      <a href="#trust">Решение 2</a><i></i>
-      <a href="#scope">Компромиссы</a><i></i>
+      <a href="#entry">Вход в работу</a><i></i>
+      <a href="#trust">Доверие</a><i></i>
       <a href="#result">Результат</a>
     </nav>
     <article class="case" data-case="agro" tabindex="-1" aria-labelledby="agro-h">
@@ -111,9 +139,12 @@
           <h2 id="agro-h">Агроплатформа</h2>
           <p class="lede">Веб-платформа для агропредприятия: поля и культуры, планирование работ, урожайность, спутниковые индексы, погода и техника.</p>
           <dl>
+            <div><dt>Задача</dt><dd>Сделать из прототипа разработчиков цельный продукт</dd></div>
             <div><dt>Роль</dt><dd>Единственный продуктовый дизайнер. Исследование, структура, интерфейсы, дизайн-система и проверка решений</dd></div>
+            <div><dt>Итог</dt><dd>Платформа в релизе, у команды дизайн-система для новых модулей</dd></div>
             <div><dt>Контекст</dt><dd>B2B · сельское хозяйство · 2023–2025</dd></div>
             <div><dt>Команда</dt><dd>Агроном-консультант, GIS-аналитики, ML, продакт и проджект, тестировщик, фронтенд, бэкенд, DevOps, архитектор</dd></div>
+            <div class="desk"><dt>Прототип</dt><dd><a class="inline" href="/agro-prototype/index.html" target="_blank" rel="noopener">Открыть интерактивный прототип ↗</a></dd></div>
           </dl>
         </section>
         <section id="ag-summary" data-scene="0">
@@ -121,7 +152,9 @@
           <h2>Платформа собирает в одном месте всё о хозяйстве: поля, работы и технику.</h2>
           <p>Основной пользователь — агроном. Ещё с платформой работают владелец хозяйства, управляющий, механизатор и экономист.</p>
           <ul class="nums"><li><b>5</b>модулей в платформе</li><li><b>1</b>дизайнер на весь продукт</li><li><b>14</b>человек в команде</li></ul>
-          <figure><button type="button" data-zoom><img src="/img/agro/fields-map.jpg" alt="Список полей слева и карта с контурами полей" width="1440" height="810" loading="lazy"></button><figcaption>Поля хозяйства: список и карта.</figcaption></figure>
+          <h3>Мои поля</h3>
+          <p>Главный экран, с него агроном начинает. Слева список полей с культурой и площадью и сколько гектаров засеяно, справа те же поля на спутниковой карте. У выбранного поля есть короткая сводка: погода, ветер и NDVI, индекс вегетации по снимку.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/fields-map.jpg" alt="Список полей слева и карта с контурами полей" width="1440" height="810" loading="lazy"></button></figure>
         </section>
         <section id="ag-task" data-scene="1">
           <p class="kicker">Задача</p>
@@ -135,55 +168,60 @@
           <h2>Агроном работает прямо на карте.</h2>
           <p>Он идёт от общего к частному: как дела в хозяйстве, что с этим полем, что делать. Поэтому на карте сразу видно, где поле, какие у него индексы и что на спутниковых снимках.</p>
           <h3>Завести поля</h3>
-          <p>Поле можно нарисовать, добавить несколько сразу или загрузить шейп-файлом.</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/add-fields.jpg" alt="Несколько новых полей на карте и список их названий" width="1440" height="810" loading="lazy"></button><figcaption>Несколько полей добавляются за раз: контуры на карте, названия в списке.</figcaption></figure>
+          <p>Здесь поля наносят на карту: контур можно нарисовать, добавить несколько сразу или загрузить шейп-файлом. Новые поля собираются в список слева с примерной площадью, остаётся назвать их и сохранить.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/add-fields.jpg" alt="Несколько новых полей на карте и список их названий" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Было: информация о поле под картой</h3>
-          <p>Информация о поле открывалась под картой, и пользоваться картой становилось неудобно. Это чувствовали и я, и команда.</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/before.jpg" alt="Ранняя версия: карта сжата в полосу, под ней карточка поля" width="1440" height="810" loading="lazy"></button><figcaption>Чтобы прочитать о поле, приходилось листать вниз, и карта уезжала.</figcaption></figure>
+          <p>Информация о поле с погодой на несколько дней открывалась под картой. Карта сжималась в полосу, а чтобы дочитать о поле, приходилось листать вниз, и она уезжала. Это чувствовали и я, и команда.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/before.jpg" alt="Ранняя версия: карта сжата в полосу, под ней карточка поля" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Стало: виджет на карте</h3>
-          <p>Главное о поле я вынес в небольшой виджет на карте: погода, NDVI и ссылка «Подробнее».</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/after.jpg" alt="Карта на весь экран с небольшим виджетом поля" width="1440" height="810" loading="lazy"></button><figcaption>Карта остаётся на экране, пока агроном смотрит сводку по полю.</figcaption></figure>
-          <h3>Подробности по ссылке</h3>
-          <figure><button type="button" data-zoom><img src="/img/agro/field-condition.jpg" alt="Графики индексов и влажности почвы по полю" width="1440" height="810" loading="lazy"></button><figcaption>Индексы вегетации и влажность почвы за сезон, накопленные осадки и сумма температур.</figcaption></figure>
+          <p>Главное о поле я вынес в небольшой виджет: погода, NDVI и ссылка «Подробнее». Карта остаётся на экране целиком, а индекс раскрашивает само поле: красным там, где он низкий, зелёным там, где высокий. Видно не только среднее значение, но и где именно проблема.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/after.jpg" alt="Карта на весь экран с небольшим виджетом поля" width="1440" height="810" loading="lazy"></button></figure>
+          <h3>Общее состояние поля</h3>
+          <p>Открывается по ссылке «Подробнее», когда сводки на карте мало. Сверху вегетация, влажность почвы, накопленные осадки, сумма эффективных температур и прогноз урожайности. Ниже графики за год: индексы и влажность почвы на трёх глубинах. По ним видно, как поле менялось в течение сезона.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/field-condition.jpg" alt="Графики индексов и влажности почвы по полю" width="1440" height="810" loading="lazy"></button></figure>
         </section>
         <section id="ag-clouds" data-scene="3">
           <p class="kicker">Главное решение · Облака</p>
           <h2>Снимки приходят не каждый день, и часть из них закрыта облаками.</h2>
-          <p>Поэтому интерфейс показывает, где данных нет: закрытые участки залиты серым и подписаны в легенде, а облачные дни отмечены в календаре.</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/clouds.jpg" alt="Поле с индексом NDVI, серые участки под облаками и календарь с отметками" width="1440" height="810" loading="lazy"></button><figcaption>Серым на поле отмечены облака, значками в календаре — облачные дни.</figcaption></figure>
+          <p>Поэтому интерфейс прямо показывает, где данных нет.</p>
+          <h3>Дата снимка и облака</h3>
+          <p>Дату снимка агроном выбирает в календаре над картой, облачные дни там отмечены значком. На поле участки под облаками залиты серым и подписаны в легенде, поэтому их не спутать с низким индексом.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/clouds.jpg" alt="Поле с индексом NDVI, серые участки под облаками и календарь с отметками" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Когда индексов нет</h3>
-          <p>Интерфейс объясняет, почему их нет, и подсказывает, что сделать.</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/offseason.jpg" alt="Подсказка добавить поле в сезон, чтобы получить индексы" width="1440" height="810" loading="lazy"></button><figcaption>Поле не в сезоне, и подсказка над картой предлагает его добавить.</figcaption></figure>
+          <p>Пока поле не добавлено в сезон, индексов у него нет: в списке оно помечено «Вне сезона», а в сводке вместо NDVI прочерк. Подсказка над картой объясняет причину и предлагает добавить поле в сезон.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/offseason.jpg" alt="Подсказка добавить поле в сезон, чтобы получить индексы" width="1440" height="810" loading="lazy"></button></figure>
         </section>
         <section id="ag-rest" data-scene="4">
           <p class="kicker">Остальная платформа</p>
           <h2>Планы, которые раньше держали в голове, теперь есть в системе.</h2>
           <h3>Технологические карты</h3>
-          <p>Диаграмма Ганта: операции, их последовательность и сроки на одной шкале.</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/gantt.jpg" alt="Диаграмма Ганта по операциям на полях" width="1440" height="810" loading="lazy"></button><figcaption>Внесение средств защиты растений на пяти полях.</figcaption></figure>
+          <p>План работ по культурам. Слева список техкарт со сроками, справа выбранная операция на диаграмме Ганта: когда она идёт на каждом поле. Здесь это внесение средств защиты растений на пяти полях. Вертикальная линия отмечает сегодняшний день, так что видно, что уже пора было сделать и что впереди.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/gantt.jpg" alt="Диаграмма Ганта по операциям на полях" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Севооборот</h3>
-          <p>Таблица по сезонам: культура, даты сева и уборки, урожайность по каждому полю.</p>
-          <figure><button type="button" data-zoom><img src="/img/agro/crop-rotation.jpg" alt="Таблица севооборота по полям и сезонам" width="1440" height="810" loading="lazy"></button><figcaption>Три сезона рядом.</figcaption></figure>
+          <p>Чтобы видеть, что росло на каждом поле, и планировать следующие сезоны. По строкам поля, по столбцам три сезона. В ячейке культура, даты сева и уборки и урожайность, а над сезоном — сколько гектаров засеяно.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/crop-rotation.jpg" alt="Таблица севооборота по полям и сезонам" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Карта предписаний</h3>
-          <figure><button type="button" data-zoom><img src="/img/agro/prescription-map.jpg" alt="Поле разделено на три зоны с разной нормой удобрения" width="1440" height="810" loading="lazy"></button><figcaption>Своя норма удобрения для каждой зоны поля.</figcaption></figure>
+          <p>Задание на внесение удобрений с разной нормой по участкам, чтобы не тратить лишнее. Поле делится на зоны по NDVI, и для каждой указана норма: в этой азотной подкормке чем ниже индекс, тем она выше. Готовую карту можно отредактировать или выгрузить.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/prescription-map.jpg" alt="Поле разделено на три зоны с разной нормой удобрения" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Мониторинг техники</h3>
-          <figure><button type="button" data-zoom><img src="/img/agro/machinery-monitoring.jpg" alt="Техника на карте: маршрут, статус и данные машины" width="1440" height="810" loading="lazy"></button><figcaption>Где техника, в каком она состоянии и где была.</figcaption></figure>
+          <p>Где техника и что с ней. Слева список машин: по значкам видно питание, связь и едет машина или стоит. На карте маршрут за выбранный период с остановками, справа карточка машины с местоположением и свежестью данных.</p>
+          <figure><button type="button" data-zoom><img src="/img/agro/machinery-monitoring.jpg" alt="Техника на карте: маршрут, статус и данные машины" width="1440" height="810" loading="lazy"></button></figure>
           <h3>Журнал, ассистент и дизайн-система</h3>
           <div class="cards"><div><h3>Полевой журнал</h3><p>Задания на участки полей. Это та часть платформы, которой пользуются в поле.</p></div><div><h3>AI-ассистент</h3><p>Отвечает на вопросы по агрономии: рекомендации по состоянию полей и планированию работ.</p></div><div><h3>Дизайн-система</h3><p>Карточки полей, карты со слоями и индексами, графики, календари и таблицы. Новые экраны собираются из этих блоков.</p></div></div>
         </section>
         <section id="ag-result" data-scene="5">
           <p class="kicker">Результат</p>
-          <h2>Платформа вышла в релиз.</h2>
-          <p>Первые заказчики появились уже после того, как я ушёл из проекта. Метрик у меня нет.</p>
-          <div class="cards"><div><h3>Что получилось</h3><p>Из прототипа получился продукт из пяти модулей: поля, культуры, технологические карты, телеметрия, AI-ассистент.</p></div><div><h3>Что осталось команде</h3><p>Дизайн-система, на которой новые экраны собираются из готовых блоков.</p></div></div>
+          <h2>Платформа вышла в релиз и получила первых заказчиков.</h2>
+          <div class="cards"><div><h3>Что получилось</h3><p>Из прототипа получился продукт из пяти модулей: поля, севооборот, техкарты, мониторинг техники, полевой журнал.</p></div><div><h3>Что осталось команде</h3><p>Дизайн-система, на которой новые экраны собираются из готовых блоков.</p></div></div>
           <h3>Что сделал бы иначе</h3>
           <p>Ещё до старта договорился бы с командой, как мы поймём, что продукт работает. Например, по тому, сколько времени у агронома уходит на план работ на сезон. Тогда было бы с чем сравнивать.</p>
         </section>
         <section data-scene="5">
           <p class="kicker">Прототип</p>
           <h2>Интерактивный прототип</h2>
-          <p>Прототип откроется на отдельной странице. Выберите поле, посмотрите индексы по датам или нарисуйте новое поле прямо на карте.</p>
-          <p><a class="pill" href="/agro-prototype/index.html" target="_blank" rel="noopener">Открыть прототип ↗</a></p>
+          <p class="desk">Прототип откроется на отдельной странице. Выберите поле, посмотрите индексы по датам или нарисуйте новое поле прямо на карте.</p>
+          <p class="mob">Прототип открывается на компьютере.</p>
+          <p class="desk"><a class="pill" href="/agro-prototype/index.html" target="_blank" rel="noopener">Открыть прототип ↗</a></p>
         </section>
       </div>
     </article>
@@ -195,15 +233,15 @@
       <a href="#ag-rest">Платформа</a><i></i>
       <a href="#ag-result">Результат</a>
     </nav>
-  </section>
 </div>
+<div class="edge"></div>
 <dialog id="view-notebook" class="notebook" aria-labelledby="about-title">
   <form method="dialog"><button class="close">Закрыть</button></form>
   <div class="page ruled">
     <h2 id="about-title">Обо мне</h2>
     <p>Продуктовый дизайнер, 5+ лет в сложных B2B-продуктах: промышленная кибербезопасность (Лаборатория Касперского), агротех (Т1), финтех. Веду задачи от исследования до релиза.</p>
-    <p>Сейчас в Лаборатории Касперского отвечаю за UX/UI KICS for Networks, платформы мониторинга безопасности промышленных сетей: проектирую функции по требованиям продукта, передаю макеты в разработку и проверяю реализацию.</p>
-    <p>Последняя большая задача — MVP AI-ассистента для специалистов по безопасности, с нуля за 3 месяца.</p>
+    <p>Сейчас в Лаборатории Касперского отвечаю за UX/UI платформы мониторинга безопасности промышленных сетей: проектирую функции по требованиям продукта, передаю макеты в разработку и проверяю реализацию.</p>
+    <p>Последняя большая задача — AI-ассистент для специалистов по безопасности: за 3 месяца превратил прототип инженера в MVP.</p>
   </div>
   <div class="page ruled">
     <h3>Специализация</h3><p>Продуктовый дизайн: B2B, enterprise, AI-продукты</p>
@@ -215,16 +253,16 @@
   <form method="dialog"><button class="close">Закрыть</button></form>
   <div class="paper ruled">
   <h2 id="cv-title">Ярослав Тарасов</h2>
-  <p>Senior Product Designer (B2B, enterprise, AI)<br><span class="dim">Москва · Telegram: <a href="https://t.me/yatarasov">@yatarasov</a></span></p>
+  <p>Product Designer (B2B, enterprise, AI)<br><span class="dim">Москва · Telegram: <a href="https://t.me/yatarasov">@yatarasov</a></span></p>
   <h3>Опыт</h3>
   <section><time>Апрель 2025 — сейчас</time><div><b>Лаборатория Касперского</b><p>Проектировщик пользовательских интерфейсов</p>
-    <p>Отвечаю за UX/UI KICS for Networks — платформы мониторинга безопасности промышленных сетей: проектирую функции по требованиям продукта, передаю макеты в разработку и проверяю реализацию на соответствие дизайну.</p><ul>
-    <li>Спроектировал MVP AI-ассистента для специалистов по безопасности с нуля за 3 месяца, в команде с ML, аналитиками и разработкой.</li>
+    <p>Отвечаю за UX/UI платформы мониторинга безопасности промышленных сетей: проектирую функции по требованиям продукта, передаю макеты в разработку и проверяю реализацию на соответствие дизайну.</p><ul>
+    <li>Превратил прототип инженера в MVP AI-ассистента для специалистов по безопасности за 3 месяца, в команде с ML, аналитиками и разработкой.</li>
     <li>Спроектировал раздел мониторинга Wi-Fi-сетей и функцию блокировки подозрительных соединений.</li>
     <li>Собрал библиотеку UX-паттернов продукта (таблицы, фильтры, деструктивные действия), чтобы интерфейсы были единообразными.</li>
     <li>До этого занимался внутренними платформами компании: 9 проектов, 2 с нуля, включая дашборд для топ-менеджмента и инструмент планирования релизов.</li></ul></div></section>
   <section><time>Август 2023 — март 2025</time><div><b>Т1</b><p>UX/UI-дизайнер</p>
-    <p>Спроектировал с нуля B2B-платформу для управления сельхозпредприятиями: поля, севооборот, техкарты, техника, полевой журнал.</p><ul>
+    <p>Превратил прототип разработчиков в цельный B2B-продукт для управления сельхозпредприятиями: поля, севооборот, техкарты, техника, полевой журнал.</p><ul>
     <li>Внедрил единую дизайн-систему, от библиотеки компонентов до гайдлайнов. Её использовали в нескольких проектах.</li>
     <li>Спроектировал работу с картой полей и спутниковыми данными: индексы, облачность, снимки.</li>
     <li>Выстроил процесс от бизнес-задачи до релиза: ревью макетов и вёрстки, согласование правок с разработкой.</li>
@@ -236,23 +274,23 @@
     <li>Спроектировал с нуля мобильный криптокошелёк: анализ конкурентов, информационная архитектура, прототип, фирменный стиль. Проверил несколько вариантов главного экрана в A/B-тестах.</li>
     <li>Спроектировал раздел бэк-офиса и проверял вёрстку на соответствие макетам.</li></ul></div></section>
   <h3>Образование</h3>
-  <p>Дальневосточный федеральный университет, экономика и менеджмент, 2015<br>Product heroes, продуктовые и бизнес-решения на основе метрик, 2024</p>
+  <p>Дальневосточный федеральный университет, экономика и менеджмент, 2015<br>Product Heroes, продуктовые и бизнес-решения на основе метрик, 2024</p>
   <h3>Навыки</h3>
   <p>Продуктовый дизайн, UX/UI, дизайн-системы, B2B, проектирование AI-продуктов, прототипирование, user flow, Figma, разработка нового продукта, UX-исследования, юзабилити-тестирование<br>Английский B2, китайский A2</p>
   <p class="save"><a href="/resume.pdf" download>Сохранить PDF</a></p>
   </div>
 </dialog>
-<dialog class="zoom"><img alt=""></dialog>
+<dialog class="zoom" aria-label="Скриншот"><img alt=""></dialog>
 <dialog id="view-pet" class="panel" aria-labelledby="pet-title">
   <div class="col">
     <form method="dialog"><button class="back">← назад</button></form>
     <h2 id="pet-title">Пет-проекты</h2>
-    <p>Личные проекты с рабочим кодом и архитектурой, а не кликабельные макеты. У трёх есть серверная часть.</p>
+    <p>Эти проекты я делал для себя: закрывал свои боли и пробовал новое. Это не макеты, а рабочий код, который я писал вместе с AI.</p>
     <div>
-      <section><span class="dim">Мобильное приложение</span><div><b>Инвестиции</b><p>Учёт инвестиций для начинающих с простыми определениями и понятной информацией о налогах. Показывает портфель из Т-Инвестиций, выплаты, аналитику, облигации и прогноз налога. Разработка на паузе.</p><p class="dim">Под капотом: React Native, свой сервер на Express с SQLite, API Т-Инвестиций.</p><p class="links"><a href="/pet/invest/index.html" target="_blank" rel="noopener">Демо на выдуманном портфеле →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/invest-1.jpg" alt="Стоимость портфеля и график" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-2.jpg" alt="Выплаты и календарь" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-3.jpg" alt="Аналитика: аллокация и концентрация" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-4.jpg" alt="Карточка бумаги" loading="lazy"></button></div></div></section>
-      <section><span class="dim">Расширение и бот</span><div><b>Участки</b><p>Оценивает объявление о продаже участка по набору критериев прямо на странице площадки. Критерии настраиваются. Расширение выбрано вместо сборщика объявлений, потому что крупные площадки защищены от ботов.</p><p class="dim">Под капотом: расширение для браузера, программа на Python, кадастр, сделки Росреестра, открытые карты.</p><p class="links"><a href="/pet/land/demo.html" target="_blank" rel="noopener">Демо: проверка объявления →</a><a href="/pet/land/list.html" target="_blank" rel="noopener">Демо: мои участки →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/land-2.jpg" alt="Оценка объявления в окне расширения" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/land-1.jpg" alt="Сравнение просмотренных участков" loading="lazy"></button></div></div></section>
+      <section><span class="dim">Мобильное приложение</span><div><b>Инвестиции</b><p>Новичку непонятны термины и налоги. Поэтому это учёт инвестиций с простыми определениями: портфель из Т-Инвестиций, выплаты, аналитика, облигации и прогноз налога. Разработка на паузе.</p><p class="dim">Под капотом: React Native, свой сервер на Express с SQLite, API Т-Инвестиций.</p><p class="links"><a href="/pet/invest/index.html" target="_blank" rel="noopener">Демо на выдуманном портфеле →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/invest-1.jpg" alt="Стоимость портфеля и график" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-2.jpg" alt="Выплаты и календарь" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-3.jpg" alt="Аналитика: аллокация и концентрация" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-4.jpg" alt="Карточка бумаги" loading="lazy"></button></div></div></section>
+      <section><span class="dim">Расширение и бот</span><div><b>Участки</b><p>Каждое объявление о продаже участка приходилось вручную проверять по одним и тем же пунктам. Теперь это делает расширение: оценивает его по настраиваемым критериям прямо на странице площадки. Расширение выбрано вместо сборщика объявлений, потому что крупные площадки защищены от ботов.</p><p class="dim">Под капотом: расширение для браузера, программа на Python, кадастр, сделки Росреестра, открытые карты.</p><p class="links"><a href="/pet/land/demo.html" target="_blank" rel="noopener">Демо: проверка объявления →</a><a href="/pet/land/list.html" target="_blank" rel="noopener">Демо: мои участки →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/land-2.jpg" alt="Оценка объявления в окне расширения" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/land-1.jpg" alt="Сравнение просмотренных участков" loading="lazy"></button></div></div></section>
       <section><span class="dim">Мобильная игра</span><div><b>Nutcase</b><p>Мобильный рогалик на выживание в духе Vampire Survivors: пять героев, четыре карты, улучшения по ходу забега. Проект для освоения геймдева и работы со спрайтами.</p><p class="dim">Под капотом: JavaScript и PixiJS, прогресс сохраняется в браузере.</p><p class="links"><a href="https://yatarasov724.github.io/nutcase/" target="_blank" rel="noopener">Играть →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/nutcase-1.jpg" alt="Выбор героя и карты" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/nutcase-2.jpg" alt="Забег" loading="lazy"></button></div></div></section>
-      <section><span class="dim">Telegram-бот</span><div><b>Новости для инвестора</b><p>Отбирает новости по выбранным акциям, фондам и отраслям, объединяет сообщения об одном событии и коротко объясняет, что это значит для рынка. Бот приостановлен.</p><p class="dim">Под капотом: Python и FastAPI, RSS-ленты, оценка важности, разбор от AI, цены Мосбиржи.</p><p class="links"><a href="https://t.me/bychoknews" target="_blank" rel="noopener">@bychoknews в Telegram →</a></p></div></section>
+      <section><span class="dim">Telegram-бот</span><div><b>Новости для инвестора</b><p>Одно событие повторяется в разных лентах, а что оно значит для бумаг, неясно. Бот отбирает новости по выбранным акциям, фондам и отраслям, объединяет повторы и коротко объясняет, что это значит для рынка. Сейчас приостановлен.</p><p class="dim">Под капотом: Python и FastAPI, RSS-ленты, оценка важности, разбор от AI, цены Мосбиржи.</p><p class="links"><a href="https://t.me/bychoknews" target="_blank" rel="noopener">@bychoknews в Telegram →</a></p></div></section>
     </div>
   </div>
 </dialog>
