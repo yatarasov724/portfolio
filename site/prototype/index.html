@@ -360,13 +360,13 @@ const ANS = {
     '<div class="stats"><div class="stat blk" data-n="6"><b>0</b><span>incidents</span></div><div class="stat blk" data-n="11"><b>0</b><span>devices</span></div><div class="stat c blk" data-n="1"><b>0</b><span>critical</span></div></div>' +
     '<div class="alert blk">' + I.alert + '<div><div class="at">RDP into the PLC segment</div><div class="st">New node <b>10.20.5.37</b> (<a>Device 123</a>) connected via RDP to node <b>10.20.2.11</b> (<a>Device 321</a>)<br>The remaining events appear to originate from it</div></div></div>' +
     P('We recommend dealing with the RDP connection first. If NIC noise gets in the way, I can set up logging for anomalous events only') + SRC + '</div>',
-  crit: () => P('<strong>What happened:</strong> Network activity of ransomware was detected on the automated workstation of a conveyor operator.') +
-    P('<strong>Details:</strong> The infection came through a USB stick. The malware is trying to spread across the internal network to other shop computers (Lateral Movement technique).') +
-    P('<strong>Risk:</strong> Full stop of the assembly line and equipment damage caused by tampered process commands.') +
+  crit: () => P('<strong>What happened:</strong> A new node opened an RDP session into the PLC segment.') +
+    P('<strong>Details:</strong> <a>Device 123</a> (10.20.5.37) appeared on the network today at 09:14 and connected to <a>Device 321</a> (10.20.2.11). The remaining events appear to originate from it.') +
+    P('<strong>Risk:</strong> The node can change controller logic and stop the line.') +
     P('<strong>What we recommend doing</strong> (Containment plan):') +
-    P('<strong>Isolate the workstation:</strong> Immediately disconnect the infected computer from the plant network (unplug the network cable).', 't') +
-    P('<strong>Block removable media:</strong> Temporarily block reading of any USB drives on all shop computers until the investigation is complete.', 't') +
-    P('<strong>Check the logs:</strong> Security administrators should check SIEM logs for similar activity in adjacent shops.') + SRC,
+    P('<strong>Isolate the node:</strong> Disconnect Device 123 from the PLC segment until its owner confirms the connection.', 't') +
+    P('<strong>Check the logic:</strong> Compare Device 321 with the last approved backup.', 't') +
+    P('<strong>Check the logs:</strong> Look for similar RDP sessions in SIEM.') + SRC,
   ip: q => '<div class="acard blk">' + P('<strong>' + (q.ip || '10.20.5.37') + '</strong> is <a>Device 123</a>, a workstation that appeared on the network today at 09:14.') +
     '<div class="kv blk"><div><span>Type</span><span>Operator workstation (HMI)</span></div><div><span>MAC address</span><span>00:1B:44:11:3A:B7</span></div><div><span>Vendor</span><span>Acme Controls</span></div><div><span>Segment</span><span>PLC segment</span></div><div><span>Open ports</span><span>3389 (RDP), 502 (Modbus)</span></div><div><span>Risk</span><span class="red">High</span></div></div>' +
     P('It opened an RDP session to <a>Device 321</a> (10.20.2.11) and has not been seen before. I recommend isolating it until the owner confirms the connection.') + SRC + '</div>',
@@ -435,7 +435,7 @@ const ANS = {
   dflt: () => P('I can help with industrial network security: events, incidents, assets, reports and vulnerabilities. Pick a scenario with “/” or describe what you need in more detail.')
 };
 const TOOLS = {
-  inv: [['get_events_normalized'], ['asset_info'], ['siem_query', 'Connector timeout, data not included'], ['another_name_tool']],
+  inv: [['get_events_normalized'], ['asset_info'], ['siem_query', 'Connector timeout, data not included']],
   crit: [['get_incidents'], ['get_risk_scores']],
   ip: [['asset_info'], ['get_events_normalized']],
   rep: [['get_incidents'], ['get_events_normalized'], ['build_report']],
@@ -451,7 +451,7 @@ const TOOLS = {
 };
 const CHIPS = {
   inv: [['Investigate the anomaly', 'ip'], ['Highest-risk devices', 'risk']],
-  crit: [['Check the workstation', 'ip'], ['Executive report', 'rep']],
+  crit: [['Check Device 123', 'ip'], ['Executive report', 'rep']],
   new: [['Check Device 123', 'ip'], ['Highest-risk devices', 'risk']],
   long: [['Check Device 123', 'ip'], ['Executive report', 'rep']],
   ip: [['Configuration / logic changes', 'cfg']],
@@ -651,7 +651,7 @@ function stopped(h, timer) {
 
 const FACTS = {
   inv: 'an unexpected RDP session from a new node (10.20.5.37) into the PLC segment, 6 incidents, 11 devices, 1 critical',
-  crit: 'ransomware activity on a conveyor operator workstation, spreading via USB and Lateral Movement',
+  crit: 'a new node (Device 123) opened an RDP session into the PLC segment',
   ip: 'Device 123 (10.20.5.37) is new on the network, opens RDP and Modbus, risk is high',
   rep: 'an executive report was prepared, the network is stable apart from one incident',
   plc: '5 commands sent to controllers, 2 of them outside the maintenance window',
