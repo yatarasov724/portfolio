@@ -58,7 +58,7 @@ const hectares = p => Math.max(1, Math.round(area(poly(p)) * HA_PER_PX));
 
 let S, toastTimer;
 const fresh = () => ({
-  view: 'fields', sel: 0, season: 2023, seasons: [2023, 2024, 2025, 2026], widget: true, q: null, mini: false, miniTech: true, full: false,
+  view: 'fields', sel: 0, season: 2023, seasons: [2023, 2024, 2025, 2026], widget: true, q: null, mini: false, full: false,
   layer: 'NDVI', index: 'NDVI', date: 4, labels: true, label: 'Название культуры', layerOpen: false, legend: true, seasonOpen: false, kebab: null,
   fields: FIELDS.map(([name, crop, ha, pts, sow, harvest, y], id) => ({ id, name, crop, ha, pts, sow, harvest, y, out: id < 2, rx: null })),
   tool: null, measure: [], draft: [], drawn: [], method: null, panel: null, weather: false, windows: 'Сегодня', charts: false,
@@ -77,7 +77,7 @@ const mapIcon = (n, x, y, size) => `<svg x="${x - size / 2}" y="${y - size / 2}"
 
 /* ---------- меню ---------- */
 const ROOT = { panel: 'fields', add: 'fields', rx: 'fields' };
-const collapsed = () => S.full || (S.view === 'tech' ? S.miniTech : S.mini); // в техкартах меню по умолчанию свёрнуто, как в макете
+const collapsed = () => S.full || S.mini; // одно состояние на все разделы: меню остаётся таким, каким его оставили
 function menu() {
   const root = ROOT[S.view] || S.view;
   const item = (v, label) => `<button data-go="${v}" class="${root === v ? 'on' : ''}" title="${label}">${icon(v)}<span>${label}</span></button>`;
@@ -526,7 +526,7 @@ document.addEventListener('click', e => {
   if (has('close')) { closeDraft(); return render(); }
   if (has('soon')) return soon();
   if (has('go')) return go(d.go);
-  if (has('mini')) { S[S.view === 'tech' ? 'miniTech' : 'mini'] = !collapsed(); }
+  if (has('mini')) { S.mini = !collapsed(); }
   else if (has('seasonOpen')) { S.seasonOpen = !S.seasonOpen; S.layerOpen = false; }
   else if (has('season')) { S.season = +d.season; S.seasonOpen = false; }
   else if (has('modal')) { if (d.modal === 'season') S.seasonOpen = false; S.kebab = null; render(); return modal(d.modal); }
