@@ -395,7 +395,7 @@ const ANS = {
     P('<strong>Devices:</strong> 2 new devices in the PLC segment, 1 pending confirmation.', 't') +
     P('<strong>Changes:</strong> 3 configuration changes, 1 unconfirmed logic update.') +
     P('<strong>For the next shift:</strong> confirm the owner of Device 123, check the unconfirmed logic update on Device 321.') + SRC,
-  new: () => P('Three new devices appeared on the network. Two of them are in the PLC segment.') +
+  new: () => P('Four new devices appeared on the network. Two of them are in the PLC segment.') +
     tbl(['Device', 'IP address', 'MAC address', 'Vendor', 'Segment', 'First seen', 'Discovered by'], [
       ['Device 123', '10.20.5.37', '00:1B:44:11:3A:B7', 'Acme Controls', 'PLC segment', 'Today, 09:14', 'Passive scan'],
       ['Device 124', '10.20.5.41', '00:1B:44:11:3A:C2', 'Acme Controls', 'PLC segment', 'Today, 09:20', 'Passive scan'],
@@ -658,7 +658,7 @@ const FACTS = {
   cfg: '3 configuration changes, 1 unconfirmed logic update on Device 321',
   ids: '14 IDS alerts, 11 of them adapter noise, 3 Modbus writes from Device 123',
   shift: 'shift handover prepared, 1 incident left open',
-  new: '3 new devices on the network, 2 of them in the PLC segment',
+  new: '4 new devices on the network, 2 of them in the PLC segment',
   cve: '3 vulnerabilities for Siemens S7 controllers, 1 critical (CVSS 9.8)',
   risk: 'highest-risk devices are Device 123 and Device 321',
   long: '7 PLC changes in 24 hours, 3 outside the maintenance window, all linked to Device 123 and a USB drive on HMI-04',

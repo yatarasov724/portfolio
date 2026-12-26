@@ -14,10 +14,25 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script type="module" crossorigin src="/assets/index-Cq8_HqWQ.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DjsCYg0p.css">
+<!-- Yandex.Metrika counter: только на самом сайте, локальные проверки в статистику не попадают -->
+<script type="text/javascript">
+    if (location.hostname.endsWith('yaroslavtarasov.com')) {
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115749593', 'ym');
+
+    ym(115749593, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    }
+</script>
+<!-- /Yandex.Metrika counter -->
+  <script type="module" crossorigin src="/assets/index-CGA1NrOW.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DHvF_q0W.css">
 </head>
 <body class="sb">
+<noscript><div><img src="https://mc.yandex.ru/watch/115749593" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <canvas class="room" aria-hidden="true"></canvas>
 <canvas class="net"></canvas>
 <div class="pages">
@@ -63,72 +78,71 @@
       <div class="col">
         <button type="button" class="back">← к кейсам</button>
         <section data-scene="0">
-          <p class="kicker">Кейс · 01</p>
-          <h2 id="case-h">Aegis AI</h2>
-          <p class="lede">Чат-ассистент для аналитиков безопасности. Ему задают вопрос о том, что происходит в сети завода, и он отвечает по данным системы.</p>
+          <p class="kicker">Кейс · 01 · Aegis AI</p>
+          <h2 id="case-h" class="long">От прототипа до&nbsp;релиза за 3 месяца</h2>
+          <p class="lede">Чат, где можно спросить, что происходит в сети завода. Прототип собрал инженер, интерфейс спроектировал я.</p>
           <dl>
-            <div><dt>Задача</dt><dd>Ускорить разбор событий и сделать так, чтобы ответам можно было верить</dd></div>
-            <div><dt>Роль</dt><dd>Продуктовый дизайнер. Делал весь интерфейс: подсказки, ответы, ошибки и состояния</dd></div>
-            <div><dt>Итог</dt><dd>MVP за 3 месяца, релиз в декабре 2026 года</dd></div>
-            <div><dt>Контекст</dt><dd>B2B · промышленная кибербезопасность · 2026</dd></div>
+            <div><dt>Роль</dt><dd>Продуктовый дизайнер, весь интерфейс</dd></div>
             <div><dt>Команда</dt><dd>Продакт, системный аналитик, архитекторы, ML-разработчик, тестировщики</dd></div>
+            <div><dt>Срок</dt><dd>3 месяца, релиз в декабре 2026</dd></div>
+            <div><dt>Платформа</dt><dd>Веб, промышленная кибербезопасность</dd></div>
+            <div><dt>Пользователи</dt><dd>Аналитики SOC и инженеры АСУ ТП</dd></div>
             <div><dt>Прототип</dt><dd><a class="inline" href="/prototype/index.html" target="_blank" rel="noopener">Открыть интерактивный прототип ↗</a></dd></div>
           </dl>
-          <p class="note">Из-за NDA я перерисовал интерфейс и заменил данные: завод, события и устройства выдуманные.</p>
-        </section>
-        <section id="summary" data-scene="0">
-          <p class="kicker">Контекст и роль</p>
-          <h2>Данных о сети завода очень много, и искать в них вручную долго.</h2>
-          <p>Есть система, которая защищает сеть завода. Она собирает данные о контроллерах станков, компьютерах операторов и соединениях между ними.</p>
-          <p>Ассистент берёт эти данные и отвечает на вопросы по ним. Сам он ничего не создаёт.</p>
-          <p>У инженера был прототип ассистента, за три месяца я превратил его в MVP. Интерфейс я делал один.</p>
-          <figure><button type="button" data-zoom><img src="/img/case/c2-widgets.png" alt="Ответ ассистента: три счётчика, карточка критичного события и ссылки на устройства" width="1920" height="1080" loading="lazy"></button><figcaption>Три счётчика, карточка критичного события, ссылки на устройства и источник под ответом.</figcaption></figure>
+          <p class="note">Из-за NDA интерфейс перерисован, а данные выдуманы.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/c2-widgets.png" alt="Ответ ассистента: три счётчика, карточка критичного события и ссылки на устройства" width="1920" height="1080" loading="lazy"></button></figure>
         </section>
         <section id="task" data-scene="1">
           <p class="kicker">Задача</p>
-          <h2>Событий и устройств тысячи, а автоматическим ответам специалисты не доверяют.</h2>
-          <p>Системой пользуются аналитики SOC и инженеры АСУ ТП. Помощник им пригодится, только каждый ответ они захотят проверить.</p>
-          <div class="cards"><div><span class="tg">Нагрузка</span><h3>Тысячи событий</h3><p>Нужно быстро понять, что из них важно, и не переключаться между разделами.</p></div><div><span class="tg">Проблема</span><h3>Недоверие к автоматике</h3><p>Если непонятно, откуда взят ответ, специалист не будет на него опираться.</p></div><div><span class="tg">Контекст</span><h3>Разные роли</h3><p>Аналитики SOC и инженеры АСУ ТП спрашивают систему о разном.</p></div></div>
+          <h2>Главное в ответе приходилось искать.</h2>
+          <p>Прототип выдавал сплошной текст. А специалисту нужно быстро понять, что случилось и что делать.</p>
         </section>
-        <section id="entry" data-scene="2">
-          <p class="kicker">Решение 1 · Вход в работу</p>
-          <h2>Начать можно с готовой подсказки или с команды через «/».</h2>
-          <p>Список готовых задач нам прислал специалист. Я расставил в нём приоритеты: в новом чате сразу видно четыре карточки, а то, чем пользуются реже, скрыто под кнопкой. После ответа ассистент предлагает два-три следующих вопроса по теме.</p>
-          <figure><button type="button" data-zoom><img src="/img/case/01-scenarios.png" alt="Новый чат с четырьмя карточками задач" width="1920" height="1080" loading="lazy"></button><figcaption>Новый чат: четыре главные задачи видны сразу, более редкие открываются по кнопке «All scenarios».</figcaption></figure>
+        <section id="answer" data-scene="3">
+          <p class="kicker">Решение 1 · Ответ</p>
+          <h2>Главное видно сразу.</h2>
+          <p>Вид ответа зависит от вопроса: сводка начинается с цифр, разбор инцидента разбит на части, устройства показаны таблицей.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/04-text-answer.png" alt="Ответ, разделённый на части: что случилось, подробности, риск и что делать" width="1920" height="1080" loading="lazy"></button></figure>
+          <p>Широкая таблица прокручивается вбок, зато названия колонок не переносятся.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/08-devices-table.png" alt="Таблица новых устройств в чате с горизонтальной прокруткой" width="1920" height="1080" loading="lazy"></button></figure>
         </section>
         <section id="trust" data-scene="3">
-          <p class="kicker">Решение 2 · Доверие к ответам</p>
-          <h2>Ответ должно быть легко проверить.</h2>
-          <h3>Видно, откуда взят ответ</h3>
-          <p>Под ответом есть ссылка на источник, а устройства в тексте названы ссылками.</p>
-          <h3>Видно, что делает агент</h3>
-          <p>Пока ассистент готовит ответ, пользователь видит, какие инструменты он использует и какой не ответил.</p>
-          <figure><button type="button" data-zoom><img src="/img/case/03-loading-tools.png" alt="Список инструментов под надписью Analyzing, один не ответил" width="1920" height="1080" loading="lazy"></button><figcaption>Список под «Analyzing..»: какие инструменты работают и какой не ответил (красная строка).</figcaption></figure>
-          <h3>Ошибки простым языком</h3>
-          <p>Сообщение говорит, что случилось и что делать дальше, без технических терминов.</p>
-          <figure><button type="button" data-zoom><img src="/img/case/06-agent-error.png" alt="Сообщение об ошибке с кнопкой повторить" width="1920" height="1080" loading="lazy"></button><figcaption>Модель не ответила вовремя: что случилось, что данные сохранены, и кнопка «Retry request».</figcaption></figure>
-          <h3>Видно, сколько памяти чата занято</h3>
-          <figure><button type="button" data-zoom><img src="/img/case/07-context-fill.png" alt="Индикатор заполнения памяти чата под полем ввода" width="1920" height="1080" loading="lazy"></button><figcaption>Строка под полем ввода «Context: 52%» показывает, сколько памяти чата занято.</figcaption></figure>
+          <p class="kicker">Решение 2 · Доверие</p>
+          <h2>Любой ответ можно проверить.</h2>
+          <p>Видно, откуда ассистент берёт данные и какой источник не ответил. Под ответом есть ссылка на источник.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/03-loading-tools.png" alt="Список источников под надписью Analyzing, один не ответил" width="1920" height="1080" loading="lazy"></button><figcaption>Красным отмечен источник, который не ответил.</figcaption></figure>
+          <p>Под полем ввода видно, сколько памяти чата занято. Длинный разговор можно сжать в пересказ.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/07-context-fill.png" alt="Индикатор заполнения памяти чата под полем ввода" width="1920" height="1080" loading="lazy"></button></figure>
+        </section>
+        <section id="entry" data-scene="2">
+          <p class="kicker">Решение 3 · Вход</p>
+          <h2>Команды спрятаны за «/».</h2>
+          <p>Сначала они всегда висели справа, хотя нужны не всем. Теперь открываются по «/», как в других AI-ассистентах.</p>
+          <p>В новом чате видны четыре главные задачи. С пользователями мы не общались и выбирали их по данным, которые есть в продукте.</p>
+          <figure><button type="button" data-zoom><img src="/img/case/01-scenarios.png" alt="Новый чат с четырьмя карточками задач" width="1920" height="1080" loading="lazy"></button></figure>
+          <figure><button type="button" data-zoom><img src="/img/case/09-slash-menu.png" alt="Меню команд и задач, открытое символом «/»" width="1920" height="1080" loading="lazy"></button></figure>
         </section>
         <section id="result" data-scene="5">
           <p class="kicker">Результат</p>
-          <h2>Ассистента выпустили в декабре 2026 года.</h2>
-          <h3>Объём работы</h3>
-          <ul class="nums"><li><b>3</b>месяца на MVP</li><li><b>4</b>основных сценария</li><li><b>13</b>функций</li></ul>
+          <h2>Ассистент вышел в декабре 2026.</h2>
+          <p>Как им пользуются, пока неизвестно. Дальше я бы добавил кнопку ассистента прямо в карточку инцидента.</p>
         </section>
         <section data-scene="5">
           <p class="kicker">Прототип</p>
           <h2>Интерактивный прототип</h2>
-          <p>Прототип откроется на отдельной странице. Нажмите «/», выберите сценарий и посмотрите, как отвечает ассистент.</p>
+          <p>Нажмите «/» и выберите сценарий.</p>
           <p><a class="pill" href="/prototype/index.html" target="_blank" rel="noopener">Открыть прототип ↗</a></p>
         </section>
       </div>
     </article>
     <nav class="toc" data-for="aegis" aria-label="Содержание">
-      <a href="#summary">Контекст и роль</a><i></i>
-      <a href="#task">Задача</a><i></i>
-      <a href="#entry">Вход в работу</a><i></i>
-      <a href="#trust">Доверие</a><i></i>
+      <a href="#task">Задача</a>
+      <i></i>
+      <a href="#answer">Ответ</a>
+      <i></i>
+      <a href="#trust">Доверие</a>
+      <i></i>
+      <a href="#entry">Вход в работу</a>
+      <i></i>
       <a href="#result">Результат</a>
     </nav>
     <article class="case" data-case="agro" tabindex="-1" aria-labelledby="agro-h">
