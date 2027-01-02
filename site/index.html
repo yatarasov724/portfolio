@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html{background:#010102}body{visibility:hidden}</style>   <!-- до загрузки стилей: тёмный экран без голого текста; показывает страницу home.css -->
 <title>Ярослав Тарасов — продуктовый дизайнер</title>
 <meta name="description" content="Продуктовый дизайнер, 5+ лет в сложных B2B-продуктах: промышленная кибербезопасность, агротех, финтех.">
 <meta property="og:title" content="Ярослав Тарасов — продуктовый дизайнер">
@@ -13,6 +14,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="ru" href="https://yaroslavtarasov.com/">
+<link rel="alternate" hreflang="en" href="https://yaroslavtarasov.com/en/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -30,8 +33,9 @@
     }
 </script>
 <!-- /Yandex.Metrika counter -->
-  <script type="module" crossorigin src="/assets/index-CdvADRew.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BJDPCXOf.css">
+  <script type="module" crossorigin src="/assets/index-4_L04vht.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/home-DLmRI3hA.js">
+  <link rel="stylesheet" crossorigin href="/assets/home-DNDhNHEo.css">
 </head>
 <body class="sb">
 <noscript><div><img src="https://mc.yandex.ru/watch/115749593" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -68,13 +72,20 @@
       <a class="go" href="#pet" data-open="pet">открыть список →</a>
     </div>
   </section>
+  <section class="slide contact">
+    <div class="intro">
+      <h2>Связаться</h2>
+      <p class="lead">Расскажу о кейсах подробнее, в том числе о тех, которых нет на сайте.</p>
+      <p class="links"><a class="go" href="https://t.me/yatarasov">Написать в Telegram</a><a class="go" href="#resume" data-open="resume">Резюме</a></p>
+    </div>
+  </section>
 </div>
 <div class="still" aria-hidden="true"></div>
 <div class="view">
     <div class="shade"></div>
     <header>
       <a class="name" href="/" aria-label="Ярослав Тарасов, наверх"><span class="full">Ярослав Тарасов</span><span class="mono">ЯТ</span></a>
-      <nav><a class="only-wide" href="#cases" data-go="cases">Кейсы</a><a href="#about" data-open="notebook">Обо мне</a><a href="#resume" data-open="resume">Резюме</a><a class="pill" href="https://t.me/yatarasov">Telegram</a></nav>
+      <nav><a class="only-wide" href="#cases" data-go="cases">Кейсы</a><a href="#about" data-open="notebook">Обо мне</a><a href="#resume" data-open="resume">Резюме</a><a class="pill" href="https://t.me/yatarasov">Telegram</a><span class="langs"><b aria-current="true">RU</b><a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a></span></nav>
     </header>
     <article class="case" data-case="aegis" tabindex="-1" aria-labelledby="case-h">
       <div class="col">
@@ -241,7 +252,7 @@
     <h2 id="about-title">Обо мне</h2>
     <p>Продуктовый дизайнер, 5+ лет в сложных B2B-продуктах: промышленная кибербезопасность (Лаборатория Касперского), агротех (Т1), финтех. Веду задачи от исследования до релиза.</p>
     <p>Сейчас в Лаборатории Касперского отвечаю за UX/UI платформы мониторинга безопасности промышленных сетей: проектирую функции по требованиям продукта, передаю макеты в разработку и проверяю реализацию.</p>
-    <p>Последняя большая задача — AI-ассистент для специалистов по безопасности: за 3 месяца превратил прототип инженера в MVP.</p>
+    <p>Вне работы занимаюсь бегом и кроссфитом и пробую новое: в 2026 году прошёл театральный курс и выступил на открытом показе. Делаю свои игры и приложения, пишу их вместе с AI.</p>
   </div>
   <div class="page ruled">
     <h3>Специализация</h3><p>Продуктовый дизайн: B2B, enterprise, AI-продукты</p>
@@ -287,10 +298,10 @@
     <h2 id="pet-title">Пет-проекты</h2>
     <p>Делал для себя: закрывал свои боли и пробовал новое. Это рабочий код, писал вместе с AI.</p>
     <div>
-      <section><span class="dim">Мобильная игра</span><div><b>Nutcase</b><p>Игра на выживание в духе Vampire Survivors: пять героев, четыре карты. Так я осваивал разработку игр.</p><p class="dim">JavaScript и PixiJS.</p><p class="links"><a href="https://yatarasov724.github.io/nutcase/" target="_blank" rel="noopener">Играть →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/nutcase-1.jpg" alt="Выбор героя и карты" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/nutcase-2.jpg" alt="Забег" loading="lazy"></button></div></div></section>
-      <section><span class="dim">Расширение и бот</span><div><b>Участки</b><p>Объявления о продаже участков приходилось проверять вручную по одним и тем же пунктам. Теперь расширение оценивает участок прямо на странице площадки. Пользуюсь сам.</p><p class="dim">Расширение для браузера и Python, данные кадастра, Росреестра и открытых карт.</p><p class="links"><a href="/pet/land/demo.html" target="_blank" rel="noopener">Демо: проверка объявления →</a><a href="/pet/land/list.html" target="_blank" rel="noopener">Демо: мои участки →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/land-2.jpg" alt="Оценка объявления в окне расширения" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/land-1.jpg" alt="Сравнение просмотренных участков" loading="lazy"></button></div></div></section>
-      <section><span class="dim">Telegram-бот</span><div><b>Новости для инвестора</b><p>Одна новость повторяется в разных лентах, а что она значит для бумаг, неясно. Бот убирает повторы и коротко объясняет, что это значит для рынка. Пользуюсь сам.</p><p class="dim">Python, FastAPI, RSS-ленты, цены Мосбиржи, разбор от AI.</p><p class="links"><a href="https://t.me/bychoknews" target="_blank" rel="noopener">@bychoknews в Telegram →</a></p></div></section>
-      <section><span class="dim">Мобильное приложение</span><div><b>Инвестиции</b><p>Новичку непонятны термины и налоги. Это учёт портфеля с простыми объяснениями. Пока не инвестирую, поэтому проект на паузе.</p><p class="dim">React Native, Express и SQLite, API Т-Инвестиций.</p><p class="links"><a href="/pet/invest/index.html" target="_blank" rel="noopener">Демо на выдуманном портфеле →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/invest-1.jpg" alt="Стоимость портфеля и график" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-2.jpg" alt="Выплаты и календарь" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-3.jpg" alt="Аналитика: аллокация и концентрация" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-4.jpg" alt="Карточка бумаги" loading="lazy"></button></div></div></section>
+      <section><span class="dim">Мобильная игра</span><div><b>Nutcase</b><p>Игра на выживание в духе Vampire Survivors: пять героев, четыре карты. Так я осваивал разработку игр.</p><p class="links"><a href="https://yatarasov724.github.io/nutcase/" target="_blank" rel="noopener">Играть →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/nutcase-1.jpg" alt="Выбор героя и карты" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/nutcase-2.jpg" alt="Забег" loading="lazy"></button></div></div></section>
+      <section><span class="dim">Расширение и бот</span><div><b>Участки</b><p>Объявления о продаже участков приходилось проверять вручную по одним и тем же пунктам. Теперь расширение оценивает участок прямо на странице площадки. Пользуюсь сам.</p><p class="links"><a href="/pet/land/demo.html" target="_blank" rel="noopener">Демо: проверка объявления →</a><a href="/pet/land/list.html" target="_blank" rel="noopener">Демо: мои участки →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/land-2.jpg" alt="Оценка объявления в окне расширения" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/land-1.jpg" alt="Сравнение просмотренных участков" loading="lazy"></button></div></div></section>
+      <section><span class="dim">Telegram-бот</span><div><b>Новости для инвестора</b><p>Одна новость повторяется в разных лентах, а что она значит для бумаг, неясно. Бот убирает повторы и коротко объясняет, что это значит для рынка. Пользуюсь сам.</p><p class="links"><a href="https://t.me/bychoknews" target="_blank" rel="noopener">@bychoknews в Telegram →</a></p></div></section>
+      <section><span class="dim">Мобильное приложение</span><div><b>Инвестиции</b><p>Новичку непонятны термины и налоги. Это учёт портфеля с простыми объяснениями. Пока не инвестирую, поэтому проект на паузе.</p><p class="links"><a href="/pet/invest/index.html" target="_blank" rel="noopener">Демо на выдуманном портфеле →</a></p><div class="shots"><button type="button" data-zoom><img src="/pet/shots/invest-1.jpg" alt="Стоимость портфеля и график" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-2.jpg" alt="Выплаты и календарь" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-3.jpg" alt="Аналитика: аллокация и концентрация" loading="lazy"></button><button type="button" data-zoom><img src="/pet/shots/invest-4.jpg" alt="Карточка бумаги" loading="lazy"></button></div></div></section>
     </div>
   </div>
 </dialog>
